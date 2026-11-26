@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediNova</title>
+  <meta name="description"
+    content="MediNova — Simple, reliable online clinic appointment booking for your everyday healthcare needs.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <!-- Header & Navigation -->
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand" aria-label="MediNova Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+        </span>
+        <span>MediNova</span>
+      </a>
+
+      <input type="checkbox" id="nav-toggle" class="nav-checkbox" aria-label="Toggle navigation menu">
+      <label for="nav-toggle" class="nav-hamburger" aria-label="Open Menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round">
+          <path d="M3 6h18M3 12h18M3 18h18" />
+        </svg>
+      </label>
+
+      <nav class="nav-menu" aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link active">Home</a></li>
+          <li><a href="#offerings" class="nav-link">Our Offerings</a></li>
+          <li><a href="#reviews" class="nav-link">Reviews</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <a href="login.html" class="btn btn-outline btn-sm">Log In</a>
+          <a href="register.html" class="btn btn-primary btn-sm">Register</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Left-Aligned Hero with Doctor Illustration -->
+    <section class="welcome-hero">
+      <div class="container welcome-hero-grid">
+        <div class="welcome-hero-content">
+          <!-- From Uiverse.io by andrew-manzyk - https://uiverse.io/andrew-manzyk/angry-fireant-48
+               MIT License, Copyright (c) andrew-manzyk (Andrew Manzyk) -->
+          <div class="uiverse-morph-loader" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+              <path
+                d="M10,20 C10,17.24 11.12,14.74 12.93,12.93 L12.93,12.93 C14.74,11.12 17.24,10 20,10 L80,10 C82.76,10 85.26,11.12 87.07,12.93 L87.07,12.93 C88.88,14.74 90,17.24 90,20 L90,80 C90,82.76 88.88,85.26 87.07,87.07 L87.07,87.07 C85.26,88.88 82.76,90 80,90 L20,90 C17.24,90 14.74,88.88 12.93,87.07 L12.93,87.07 C11.12,85.26 10,82.76 10,80Z M68,50 C68,45.02 65.98,40.52 62.72,37.27 L62.72,37.27 C59.47,34.01 54.97,32 50,32 L50,32 C45.02,32 40.52,34.01 37.27,37.27 L37.27,37.27 C34.01,40.52 32,45.02 32,50 L32,50 C32,54.97 34.01,59.47 37.27,62.72 L37.27,62.72 C40.52,65.98 45.02,68 50,68 L50,68 C54.97,68 59.47,65.98 62.72,62.72 L62.72,62.72 C65.98,59.47 68,54.97 68,50Z">
+              </path>
+              <path
+                d="M10,20 C10,17.24 11.12,14.74 12.93,12.93 L12.93,12.93 C14.74,11.12 17.24,10 20,10 L80,10 C82.76,10 85.26,11.12 87.07,12.93 L87.07,12.93 C88.88,14.74 90,17.24 90,20 L90,80 C90,82.76 88.88,85.26 87.07,87.07 L87.07,87.07 C85.26,88.88 82.76,90 80,90 L20,90 C17.24,90 14.74,88.88 12.93,87.07 L12.93,87.07 C11.12,85.26 10,82.76 10,80Z">
+              </path>
+              <path
+                d="M10,37.57 C10,34.92 11.05,32.37 12.92,30.5 L30.5,12.92 C32.37,11.05 34.92,10 37.57,10 L62.42,10 C65.07,10 67.62,11.05 69.49,12.92 L87.07,30.5 C88.94,32.37 90,34.92 90,37.57 L90,62.42 C90,65.07 88.94,67.62 87.07,69.49 L69.49,87.07 C67.62,88.94 65.07,90 62.42,90 L37.57,90 C34.92,90 32.37,88.94 30.5,87.07 L12.92,69.49 C11.05,67.62 10,65.07 10,62.42Z">
+              </path>
+              <path
+                d="M10,50 C10,38.95 14.48,28.95 21.72,21.72 L21.72,21.72 C28.95,14.48 38.95,10 50,10 L50,10 C61.05,10 71.05,14.48 78.28,21.72 L78.28,21.72 C85.52,28.95 90,38.95 90,50 L90,50 C90,61.05 85.52,71.05 78.28,78.28 L78.28,78.28 C71.05,85.52 61.05,90 50,90 L50,90 C38.95,90 28.95,85.52 21.72,78.28 L21.72,78.28 C14.48,71.05 10,61.05 10,50Z">
+              </path>
+            </svg>
+          </div>
+
+          <h1 class="hero-heading">
+            <span class="text-primary">MediNova.</span> Care Made <span class="text-primary">Simple.</span>
+          </h1>
+          <p class="welcome-subtitle">
+            Simple, reliable online clinic appointment booking for your everyday healthcare needs.
+          </p>
+          <div class="welcome-actions">
+            <!-- From Uiverse.io by cssbuttons-io - https://uiverse.io/cssbuttons-io/calm-tiger-42
+                 MIT License, Copyright (c) cssbuttons-io (cssbuttons.io) -->
+            <a href="register.html" class="uiverse-wave-btn">
+              Create Account
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </a>
+            <a href="login.html" class="uiverse-wave-btn">Log In</a>
+          </div>
+        </div>
+
+        <div class="welcome-hero-media">
+          <img src="assets/images/hero-doctor.png" alt="Doctor with appointment calendar" class="hero-illustration">
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Offerings (3 Cards) -->
+    <section id="offerings" class="section section-subtle">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="section-eyebrow">Our Offerings</span>
+          <h2 class="section-title">Everything You Need in One Clinic</h2>
+        </div>
+
+        <div class="offerings-grid">
+          <article class="card offering-card">
+            <div class="offering-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+            </div>
+            <h3 class="offering-title">Specialist Consultations</h3>
+            <p class="offering-desc">Browse doctors by medical specialty and view clear profile details before booking.
+            </p>
+          </article>
+
+          <article class="card offering-card">
+            <div class="offering-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+              </svg>
+            </div>
+            <h3 class="offering-title">Easy Online Scheduling</h3>
+            <p class="offering-desc">Check open time slots and book, reschedule, or cancel your visit anytime.</p>
+          </article>
+
+          <article class="card offering-card">
+            <div class="offering-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="1" y="4" width="22" height="16" rx="2" ry="2" />
+                <line x1="1" y1="10" x2="23" y2="10" />
+              </svg>
+            </div>
+            <h3 class="offering-title">Flexible Payment Choices</h3>
+            <p class="offering-desc">Pay conveniently by cash at the clinic desk or online by credit/debit card.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Compact Patient Reviews -->
+    <section id="reviews" class="section section-compact">
+      <div class="container">
+        <div class="card empty-state empty-state-sm">
+          <div class="empty-state-icon empty-state-icon-sm" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polygon
+                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+          </div>
+          <div class="empty-state-body">
+            <h3>Patient Reviews — No reviews yet</h3>
+            <p>Verified ratings appear here after completed visits.</p>
+          </div>
+          <a href="login.html" class="btn btn-outline btn-sm">Log In</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Compact Footer -->
+  <footer class="site-footer">
+    <div class="container footer-compact">
+      <div class="footer-brand-wrap">
+        <a href="index.html" class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+          </span>
+          <span>MediNova</span>
+        </a>
+        <span class="footer-copy">&copy; 2026 MediNova.</span>
+      </div>
+
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="#offerings">Our Offerings</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="login.html">Log In</a></li>
+        <li><a href="register.html">Register</a></li>
+        <li><a href="book-appointment.html">Book Appointment</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+
+</html>
