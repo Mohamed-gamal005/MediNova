@@ -265,10 +265,8 @@ We will build the application **one page at a time** in the order below:
 ```text
 Website/
 ├── PROJECT_PLAN.md              # Master UI/UX & roadmap documentation (created now)
-├── css/
-│   └── style.css                # Shared design system, Dark Mode, modals, responsive layout
-├── js/
-│   └── main.js                  # Minimal JS (~25–30 lines): theme persistence & role login redirect
+├── style.css                    # Shared design system, modals, responsive layout
+├── main.js                      # Minimal JS: lightweight helpers
 ├── index.html                   # Page 1: Clinic Landing Page (optional entry)
 ├── login.html                   # Page 2: Role-Based Login
 ├── register.html                # Page 3: Patient Registration
