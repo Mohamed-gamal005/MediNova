@@ -33,7 +33,7 @@
         <p>Choose your role and enter your account details.</p>
       </div>
 
-      <form id="login-form" class="auth-form">
+      <form id="login-form" class="auth-form" novalidate>
         <div class="form-group">
           <span class="form-label">Select Role</span>
           <div class="role-selector" role="radiogroup" aria-label="Account Role">
@@ -65,15 +65,15 @@
         </div>
 
         <div class="form-group">
-          <label for="login-email" class="form-label">Email Address</label>
-          <input type="email" id="login-email" name="email" class="form-control" placeholder="name@example.com" required
-            autocomplete="email">
+          <label for="login-email" class="form-label">Email or Username</label>
+          <input type="text" id="login-email" name="username" class="form-control" placeholder="Enter email or username" required
+            autocomplete="username">
         </div>
 
         <div class="form-group">
           <label for="login-password" class="form-label">Password</label>
           <input type="password" id="login-password" name="password" class="form-control"
-            placeholder="Enter your password" required minlength="6" autocomplete="current-password">
+            placeholder="Enter your password" required autocomplete="current-password">
         </div>
 
         <button type="submit" class="btn btn-primary btn-lg btn-block">Log In</button>

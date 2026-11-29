@@ -159,7 +159,6 @@
             </div>
             <h2 id="cardName">Doctor Account</h2>
             <p class="profile-specialty" id="cardSpecialty">Medical Specialist</p>
-            <span class="badge badge-teal">Verified Doctor</span>
           </div>
 
           <div class="profile-divider"></div>
@@ -222,6 +221,20 @@
                 <p id="cardSpecialty2">&mdash;</p>
               </div>
             </div>
+
+            <div class="detail-item">
+              <div class="detail-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="1" x2="12" y2="23" />
+                  <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                </svg>
+              </div>
+              <div>
+                <span>Consultation Fee</span>
+                <p id="cardFee">&mdash;</p>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -243,14 +256,14 @@
 
               <div class="form-group">
                 <label for="doctorEmail" class="form-label">Email Address</label>
-                <input type="email" id="doctorEmail" class="form-control" placeholder="name@example.com" required>
+                <input type="text" id="doctorEmail" class="form-control" placeholder="name@example.com" required>
               </div>
             </div>
 
             <div class="form-row">
               <div class="form-group">
                 <label for="doctorPhone" class="form-label">Phone Number</label>
-                <input type="tel" id="doctorPhone" class="form-control" placeholder="Enter your phone number" required>
+                <input type="text" id="doctorPhone" class="form-control" placeholder="Enter your phone number" required>
               </div>
 
               <div class="form-group">
@@ -269,10 +282,18 @@
               </div>
             </div>
 
-            <div class="form-group">
-              <label for="doctorExperience" class="form-label">Years of Experience</label>
-              <input type="number" id="doctorExperience" class="form-control" min="0" max="60"
-                placeholder="Enter years of experience">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="doctorExperience" class="form-label">Years of Experience</label>
+                <input type="number" id="doctorExperience" class="form-control"
+                  placeholder="Enter years of experience">
+              </div>
+
+              <div class="form-group">
+                <label for="doctorFee" class="form-label">Consultation Fee</label>
+                <input type="number" id="doctorFee" class="form-control"
+                  placeholder="Enter consultation fee">
+              </div>
             </div>
 
             <div class="form-group">

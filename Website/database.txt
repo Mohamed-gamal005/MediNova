@@ -1,0 +1,100 @@
+{
+  "admin": {
+    "username": "admin",
+    "password": "admin",
+    "name": "Administrator"
+  },
+  "currentUser": null,
+  "users": [
+    {
+      "name": "ziad Ahmed",
+      "email": "ziad@gmail.com",
+      "password": "zz",
+      "phone": "01000000001",
+      "dob": "2005-06-07",
+      "gender": "Male",
+      "status": "Active",
+      "role": "patient",
+      "age": "21",
+      "bloodType": "B+",
+      "medicalNotes": ""
+    },
+    {
+      "name": "Mohamed Gamal",
+      "email": "mohamed@gmail.com",
+      "password": "mm",
+      "phone": "01028003046",
+      "dob": "2006-05-01",
+      "gender": "Male",
+      "status": "Active",
+      "role": "doctor",
+      "specialty": "cardiology",
+      "experience": "2",
+      "licenseId": "—",
+      "fee": "100",
+      "bio": "",
+      "schedule": [
+        {
+          "day": "Saturday",
+          "enabled": true,
+          "start": "11:00",
+          "end": "13:00"
+        },
+        {
+          "day": "Sunday",
+          "enabled": false,
+          "start": "",
+          "end": ""
+        },
+        {
+          "day": "Monday",
+          "enabled": false,
+          "start": "",
+          "end": ""
+        },
+        {
+          "day": "Tuesday",
+          "enabled": false,
+          "start": "",
+          "end": ""
+        },
+        {
+          "day": "Wednesday",
+          "enabled": false,
+          "start": "",
+          "end": ""
+        },
+        {
+          "day": "Thursday",
+          "enabled": false,
+          "start": "",
+          "end": ""
+        },
+        {
+          "day": "Friday",
+          "enabled": false,
+          "start": "",
+          "end": ""
+        }
+      ]
+    }
+  ],
+  "specialties": [],
+  "appointments": [
+    {
+      "id": "#APT-101",
+      "patientEmail": "ziad@gmail.com",
+      "patientName": "ziad Ahmed",
+      "doctorEmail": "mohamed@gmail.com",
+      "doctorName": "Mohamed Gamal",
+      "specialty": "cardiology",
+      "date": "2026-12-05",
+      "slot": "11:00 AM",
+      "visitType": "Consultation",
+      "reason": "hand break",
+      "paymentMethod": "Card",
+      "status": "Cancelled"
+    }
+  ],
+  "reviews": []
+}

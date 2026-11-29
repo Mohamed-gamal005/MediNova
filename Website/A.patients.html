@@ -39,7 +39,7 @@
           <path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4" />
           <circle cx="20" cy="10" r="2" />
         </svg>
-        <span>Manage Doctors</span>
+        <span>Doctors</span>
       </a>
       <a href="A.specialties.html" class="doc-nav-link">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -105,7 +105,7 @@
           </summary>
           <div class="notif-panel" role="region" aria-label="Notifications">
             <div class="notif-panel-header">System Alerts</div>
-            <p class="notif-panel-empty">1 pending appointment (#APT-102) is awaiting confirmation.</p>
+            <p class="notif-panel-empty">No new alerts yet. System notifications and pending actions will appear here.</p>
           </div>
         </details>
 
@@ -140,7 +140,7 @@
             </svg>
           </div>
           <div>
-            <div class="stat-card-value">3</div>
+            <div class="stat-card-value">0</div>
             <div class="stat-card-label">Registered Patients</div>
           </div>
         </article>
@@ -152,7 +152,7 @@
             </svg>
           </div>
           <div>
-            <div class="stat-card-value">2</div>
+            <div class="stat-card-value">0</div>
             <div class="stat-card-label">Active Accounts</div>
           </div>
         </article>
@@ -166,7 +166,7 @@
             </svg>
           </div>
           <div>
-            <div class="stat-card-value">1</div>
+            <div class="stat-card-value">0</div>
             <div class="stat-card-label">Deactivated</div>
           </div>
         </article>
@@ -185,7 +185,6 @@
           <table class="data-table">
             <thead>
               <tr>
-                <th>Patient ID</th>
                 <th>Patient</th>
                 <th>Blood Type &amp; Notes</th>
                 <th>Total Visits</th>
@@ -195,55 +194,8 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>#P-101</strong></td>
-                <td>
-                  <strong>Patient #P-101</strong>
-                  <div class="table-sub">patient101@medinova.com</div>
-                </td>
-                <td>O+ &bull; No known allergies</td>
-                <td>2</td>
-                <td><span class="badge badge-success">Active</span></td>
-                <td>
-                  <div class="table-actions">
-                    <a href="#modal-view-patient" class="btn btn-ghost btn-sm">View</a>
-                    <a href="#modal-edit-patient" class="btn btn-outline btn-sm">Update</a>
-                    <a href="#modal-deactivate-patient" class="btn btn-danger-soft btn-sm">Deactivate</a>
-                  </div>
-                </td>
-              </tr>
-
-              <tr>
-                <td><strong>#P-102</strong></td>
-                <td>
-                  <strong>Patient #P-102</strong>
-                  <div class="table-sub">patient102@medinova.com</div>
-                </td>
-                <td>A+ &bull; Penicillin allergy</td>
-                <td>1</td>
-                <td><span class="badge badge-success">Active</span></td>
-                <td>
-                  <div class="table-actions">
-                    <a href="#modal-view-patient" class="btn btn-ghost btn-sm">View</a>
-                    <a href="#modal-edit-patient" class="btn btn-outline btn-sm">Update</a>
-                    <a href="#modal-deactivate-patient" class="btn btn-danger-soft btn-sm">Deactivate</a>
-                  </div>
-                </td>
-              </tr>
-
-              <tr>
-                <td><strong>#P-103</strong></td>
-                <td>
-                  <strong>Patient #P-103</strong>
-                  <div class="table-sub">patient103@medinova.com</div>
-                </td>
-                <td>B+ &bull; None reported</td>
-                <td>0</td>
-                <td><span class="badge badge-danger">Deactivated</span></td>
-                <td>
-                  <div class="table-actions">
-                    <a href="#modal-view-patient" class="btn btn-ghost btn-sm">View</a>
-                    <a href="#modal-edit-patient" class="btn btn-outline btn-sm">Update</a>
-                  </div>
+                <td colspan="5" class="table-empty-cell">
+                  No patient records registered yet.
                 </td>
               </tr>
             </tbody>
@@ -261,12 +213,15 @@
         <a href="#" class="btn btn-ghost btn-sm" aria-label="Close">&times;</a>
       </div>
       <div class="profile-details">
-        <div class="detail-item"><div><span>Patient ID</span><p>#P-101</p></div></div>
-        <div class="detail-item"><div><span>Account Label</span><p>Patient #P-101</p></div></div>
-        <div class="detail-item"><div><span>Email Address</span><p>patient101@medinova.com</p></div></div>
-        <div class="detail-item"><div><span>Blood Type</span><p>O+</p></div></div>
-        <div class="detail-item"><div><span>Medical Notes / Allergies</span><p>No known allergies</p></div></div>
-        <div class="detail-item"><div><span>Account Status</span><p>Active</p></div></div>
+        <div class="detail-item"><div><span>Full Name</span><p>&mdash;</p></div></div>
+        <div class="detail-item"><div><span>Email Address</span><p>&mdash;</p></div></div>
+        <div class="detail-item"><div><span>Phone Number</span><p>&mdash;</p></div></div>
+        <div class="detail-item"><div><span>Gender</span><p>&mdash;</p></div></div>
+        <div class="detail-item"><div><span>Date of Birth</span><p>&mdash;</p></div></div>
+        <div class="detail-item"><div><span>Age</span><p>&mdash;</p></div></div>
+        <div class="detail-item"><div><span>Blood Type</span><p>&mdash;</p></div></div>
+        <div class="detail-item"><div><span>Medical Notes / Allergies</span><p>&mdash;</p></div></div>
+        <div class="detail-item"><div><span>Account Status</span><p>&mdash;</p></div></div>
       </div>
       <div class="modal-actions">
         <a href="#modal-edit-patient" class="btn btn-outline">Update Record</a>
@@ -286,34 +241,67 @@
         <div class="form-row">
           <div class="form-group">
             <label for="upd-pat-name" class="form-label">Full Name</label>
-            <input type="text" id="upd-pat-name" class="form-control" value="Patient #P-101" required>
+            <input type="text" id="upd-pat-name" class="form-control" placeholder="Enter patient name" required>
           </div>
           <div class="form-group">
             <label for="upd-pat-email" class="form-label">Email Address</label>
-            <input type="email" id="upd-pat-email" class="form-control" value="patient101@medinova.com" required>
+            <input type="text" id="upd-pat-email" class="form-control" placeholder="name@example.com" required>
           </div>
         </div>
         <div class="form-row">
           <div class="form-group">
-            <label for="upd-pat-blood" class="form-label">Blood Type</label>
-            <select id="upd-pat-blood" class="form-control">
-              <option value="O+" selected>O+</option>
-              <option value="A+">A+</option>
-              <option value="B+">B+</option>
-              <option value="AB+">AB+</option>
+            <label for="upd-pat-phone" class="form-label">Phone Number</label>
+            <input type="text" id="upd-pat-phone" class="form-control" placeholder="Enter phone number">
+          </div>
+          <div class="form-group">
+            <label for="upd-pat-pwd" class="form-label">Password</label>
+            <input type="text" id="upd-pat-pwd" class="form-control" placeholder="Enter password" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="upd-pat-dob" class="form-label">Date of Birth</label>
+            <input type="date" id="upd-pat-dob" class="form-control">
+          </div>
+          <div class="form-group">
+            <label for="upd-pat-age" class="form-label">Age</label>
+            <input type="number" id="upd-pat-age" class="form-control" placeholder="Enter age">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="upd-pat-gender" class="form-label">Gender</label>
+            <select id="upd-pat-gender" class="form-control">
+              <option value="">Select gender</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
             </select>
           </div>
           <div class="form-group">
-            <label for="upd-pat-status" class="form-label">Account Status</label>
-            <select id="upd-pat-status" class="form-control">
-              <option value="Active" selected>Active</option>
-              <option value="Deactivated">Deactivated</option>
+            <label for="upd-pat-blood" class="form-label">Blood Type</label>
+            <select id="upd-pat-blood" class="form-control">
+              <option value="" selected>Select blood type</option>
+              <option value="O+">O+</option>
+              <option value="O-">O-</option>
+              <option value="A+">A+</option>
+              <option value="A-">A-</option>
+              <option value="B+">B+</option>
+              <option value="B-">B-</option>
+              <option value="AB+">AB+</option>
+              <option value="AB-">AB-</option>
             </select>
           </div>
         </div>
         <div class="form-group">
+          <label for="upd-pat-status" class="form-label">Account Status</label>
+          <select id="upd-pat-status" class="form-control">
+            <option value="Active" selected>Active</option>
+            <option value="Deactivated">Deactivated</option>
+          </select>
+        </div>
+        <div class="form-group">
           <label for="upd-pat-notes" class="form-label">Medical Notes / Allergies</label>
-          <input type="text" id="upd-pat-notes" class="form-control" value="No known allergies">
+          <input type="text" id="upd-pat-notes" class="form-control" placeholder="Optional medical notes or allergies">
         </div>
         <div class="modal-actions">
           <a href="#" class="btn btn-outline">Cancel</a>
