@@ -4,8 +4,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Patients | MediNova</title>
-  <meta name="description" content="View assigned patients, contact information, and medical profiles on MediNova.">
+  <title>Doctor Dashboard | MediNova</title>
+  <meta name="description" content="MediNova Doctor Dashboard — View your clinic overview, schedule, and upcoming appointments.">
   <link rel="stylesheet" href="style.css">
 </head>
 
@@ -15,7 +15,7 @@
 
   <!-- Doctor Sidebar -->
   <aside class="doc-sidebar" aria-label="Doctor Navigation">
-    <a href="doctor-dashboard.html" class="brand doc-sidebar-brand">
+    <a href="D.doctor-dashboard.html" class="brand doc-sidebar-brand">
       <span class="brand-mark" aria-hidden="true">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
           stroke-linecap="round" stroke-linejoin="round">
@@ -26,7 +26,7 @@
     </a>
 
     <nav class="doc-nav">
-      <a href="doctor-dashboard.html" class="doc-nav-link">
+      <a href="D.doctor-dashboard.html" class="doc-nav-link active">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
@@ -34,7 +34,7 @@
         </svg>
         <span>Dashboard</span>
       </a>
-      <a href="doctor-profile.html" class="doc-nav-link">
+      <a href="D.doctor-profile.html" class="doc-nav-link">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
@@ -42,7 +42,7 @@
         </svg>
         <span>My Profile</span>
       </a>
-      <a href="doctor-schedule.html" class="doc-nav-link">
+      <a href="D.doctor-schedule.html" class="doc-nav-link">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
@@ -52,7 +52,7 @@
         </svg>
         <span>My Schedule</span>
       </a>
-      <a href="manage-availability.html" class="doc-nav-link">
+      <a href="D.manage-availability.html" class="doc-nav-link">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="10" />
@@ -60,7 +60,7 @@
         </svg>
         <span>Manage Availability</span>
       </a>
-      <a href="appointments.html" class="doc-nav-link">
+      <a href="D.appointments.html" class="doc-nav-link">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
@@ -68,7 +68,7 @@
         </svg>
         <span>Appointments</span>
       </a>
-      <a href="patient-profile.html" class="doc-nav-link active">
+      <a href="D.patient-profile.html" class="doc-nav-link">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
@@ -81,7 +81,7 @@
     </nav>
 
     <div class="doc-sidebar-bottom">
-      <a href="login.html" class="doc-logout-link">
+      <a href="R.login.html" class="doc-logout-link">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
@@ -103,7 +103,7 @@
             <path d="M3 6h18M3 12h18M3 18h18" />
           </svg>
         </label>
-        <h2>Patients</h2>
+        <h2>Dashboard</h2>
       </div>
 
       <div class="doc-topbar-right">
@@ -121,7 +121,7 @@
           </div>
         </details>
 
-        <a href="doctor-profile.html" class="doc-user-chip">
+        <a href="D.doctor-profile.html" class="doc-user-chip">
           <div class="doc-avatar" aria-hidden="true">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
               stroke-linecap="round" stroke-linejoin="round">
@@ -138,19 +138,84 @@
     </header>
 
     <main class="doc-content">
+      <!-- Welcome Banner -->
       <section class="doc-welcome">
         <div>
-          <h1>My <span class="text-primary">Patients</span></h1>
-          <p>View assigned patients along with their personal, contact, and medical information.</p>
+          <h1>Welcome Back, <span class="text-primary" data-doc-name>Doctor</span>!</h1>
+          <p>Here is an overview of your clinic schedule and appointments today.</p>
         </div>
+        <a href="D.manage-availability.html" class="btn btn-primary btn-sm">Manage Availability</a>
       </section>
 
-      <section class="card" aria-labelledby="patients-list-heading">
+      <!-- 4 Summary Stat Cards -->
+      <section class="doc-stats-4" aria-label="Clinic summary">
+        <article class="card stat-card">
+          <div class="stat-card-icon stat-icon-teal" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+              <polyline points="22 4 12 14.01 9 11.01" />
+            </svg>
+          </div>
+          <div>
+            <div class="stat-card-value">0</div>
+            <div class="stat-card-label">Total Appointments</div>
+          </div>
+        </article>
+
+        <article class="card stat-card">
+          <div class="stat-card-icon stat-icon-teal" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+            </svg>
+          </div>
+          <div>
+            <div class="stat-card-value">0</div>
+            <div class="stat-card-label">Total Patients</div>
+          </div>
+        </article>
+
+        <article class="card stat-card">
+          <div class="stat-card-icon stat-icon-teal" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12 6 12 12 16 14" />
+            </svg>
+          </div>
+          <div>
+            <div class="stat-card-value">0</div>
+            <div class="stat-card-label">Upcoming Appointments</div>
+          </div>
+        </article>
+
+        <article class="card stat-card">
+          <div class="stat-card-icon stat-icon-teal" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+            </svg>
+          </div>
+          <div>
+            <div class="stat-card-value" id="dashWorkingDays">0</div>
+            <div class="stat-card-label">Working Days</div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Upcoming Appointments Table -->
+      <section class="card" aria-labelledby="doc-upcoming-heading">
         <div class="panel-header">
           <div>
-            <h2 id="patients-list-heading">Patients List</h2>
-            <p class="panel-subtitle">Patients who have scheduled appointments with you.</p>
+            <h2 id="doc-upcoming-heading">Upcoming Appointments</h2>
+            <p class="panel-subtitle">Your next scheduled patient appointments.</p>
           </div>
+          <a href="D.appointments.html" class="auth-link">View All &rarr;</a>
         </div>
 
         <div class="data-table-wrap">
@@ -158,17 +223,16 @@
             <thead>
               <tr>
                 <th>Patient Name</th>
-                <th>Patient ID</th>
-                <th>Phone</th>
-                <th>Email</th>
-                <th>Medical Notes / Allergies</th>
-                <th>Action</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Reason for Visit</th>
+                <th>Status</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td colspan="6" class="table-empty-cell">
-                  No patients assigned yet. Patient profiles and medical records will appear here once appointments are booked.
+                <td colspan="5" class="table-empty-cell">
+                  No upcoming appointments scheduled yet.
                 </td>
               </tr>
             </tbody>
@@ -176,44 +240,56 @@
         </div>
       </section>
 
-      <section class="card" id="patientDetails" hidden aria-labelledby="patient-details-heading">
+      <!-- Today's Overview -->
+      <section aria-labelledby="today-overview-heading">
         <div class="panel-header">
           <div>
-            <h2 id="patient-details-heading">Patient Details</h2>
-            <p class="panel-subtitle">Personal, contact, and relevant medical information.</p>
+            <h2 id="today-overview-heading">Today's Overview</h2>
+            <p class="panel-subtitle">Quick summary of today's appointments.</p>
           </div>
         </div>
-        <div class="profile-details">
-          <div class="detail-item">
-            <div>
-              <span>Patient Name</span>
-              <p id="patientName">&mdash;</p>
+
+        <div class="doc-stats-3">
+          <article class="card stat-card">
+            <div class="stat-card-icon stat-icon-teal" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+              </svg>
             </div>
-          </div>
-          <div class="detail-item">
             <div>
-              <span>Patient ID</span>
-              <p id="patientId">&mdash;</p>
+              <div class="stat-card-value">0</div>
+              <div class="stat-card-label">Total Today</div>
             </div>
-          </div>
-          <div class="detail-item">
+          </article>
+
+          <article class="card stat-card">
+            <div class="stat-card-icon stat-icon-success" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+            </div>
             <div>
-              <span>Phone</span>
-              <p id="patientPhone">&mdash;</p>
+              <div class="stat-card-value">0</div>
+              <div class="stat-card-label">Completed</div>
             </div>
-          </div>
-          <div class="detail-item">
+          </article>
+
+          <article class="card stat-card">
+            <div class="stat-card-icon stat-icon-muted" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+            </div>
             <div>
-              <span>Medical Condition</span>
-              <p id="patientCondition">&mdash;</p>
+              <div class="stat-card-value">0</div>
+              <div class="stat-card-label">Remaining</div>
             </div>
-          </div>
-          <div class="detail-item">
-            <div>
-              <span>Allergies</span>
-              <p id="patientAllergy">&mdash;</p>
-            </div>
-          </div>
+          </article>
         </div>
       </section>
     </main>

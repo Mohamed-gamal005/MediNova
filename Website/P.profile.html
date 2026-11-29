@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>My Profile | MediNova</title>
-  <meta name="description" content="View and update your MediNova doctor profile and professional details.">
+  <meta name="description" content="View and update your MediNova patient profile and contact details.">
   <link rel="stylesheet" href="style.css">
 </head>
 
@@ -13,9 +13,9 @@
   <input type="checkbox" id="doc-nav-toggle" class="doc-nav-checkbox" aria-label="Toggle sidebar menu">
   <label for="doc-nav-toggle" class="doc-backdrop" aria-hidden="true"></label>
 
-  <!-- Doctor Sidebar -->
-  <aside class="doc-sidebar" aria-label="Doctor Navigation">
-    <a href="doctor-dashboard.html" class="brand doc-sidebar-brand">
+  <!-- Patient Sidebar -->
+  <aside class="doc-sidebar" aria-label="Patient Navigation">
+    <a href="P.patient-dashboard.html" class="brand doc-sidebar-brand">
       <span class="brand-mark" aria-hidden="true">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
           stroke-linecap="round" stroke-linejoin="round">
@@ -26,7 +26,7 @@
     </a>
 
     <nav class="doc-nav">
-      <a href="doctor-dashboard.html" class="doc-nav-link">
+      <a href="P.patient-dashboard.html" class="doc-nav-link">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
@@ -34,7 +34,7 @@
         </svg>
         <span>Dashboard</span>
       </a>
-      <a href="doctor-profile.html" class="doc-nav-link active">
+      <a href="P.profile.html" class="doc-nav-link active">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
@@ -42,33 +42,7 @@
         </svg>
         <span>My Profile</span>
       </a>
-      <a href="doctor-schedule.html" class="doc-nav-link">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-          <line x1="16" y1="2" x2="16" y2="6" />
-          <line x1="8" y1="2" x2="8" y2="6" />
-          <line x1="3" y1="10" x2="21" y2="10" />
-        </svg>
-        <span>My Schedule</span>
-      </a>
-      <a href="manage-availability.html" class="doc-nav-link">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="10" />
-          <polyline points="12 6 12 12 16 14" />
-        </svg>
-        <span>Manage Availability</span>
-      </a>
-      <a href="appointments.html" class="doc-nav-link">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
-          <polyline points="22 4 12 14.01 9 11.01" />
-        </svg>
-        <span>Appointments</span>
-      </a>
-      <a href="patient-profile.html" class="doc-nav-link">
+      <a href="P.doctors.html" class="doc-nav-link">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
@@ -76,12 +50,39 @@
           <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
           <path d="M16 3.13a4 4 0 0 1 0 7.75" />
         </svg>
-        <span>Patients</span>
+        <span>Doctors</span>
+      </a>
+      <a href="P.doctor-profile.html" class="doc-nav-link">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3" />
+          <path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4" />
+          <circle cx="20" cy="10" r="2" />
+        </svg>
+        <span>Doctor Details</span>
+      </a>
+      <a href="P.book-appointment.html" class="doc-nav-link">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+          <line x1="16" y1="2" x2="16" y2="6" />
+          <line x1="8" y1="2" x2="8" y2="6" />
+          <line x1="3" y1="10" x2="21" y2="10" />
+        </svg>
+        <span>Book Appointment</span>
+      </a>
+      <a href="P.my-appointments.html" class="doc-nav-link">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+          <polyline points="22 4 12 14.01 9 11.01" />
+        </svg>
+        <span>My Appointments</span>
       </a>
     </nav>
 
     <div class="doc-sidebar-bottom">
-      <a href="login.html" class="doc-logout-link">
+      <a href="R.login.html" class="doc-logout-link">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
@@ -117,11 +118,11 @@
           </summary>
           <div class="notif-panel" role="region" aria-label="Notifications">
             <div class="notif-panel-header">Notifications</div>
-            <p class="notif-panel-empty">No new notifications yet. Schedule updates and bookings will appear here.</p>
+            <p class="notif-panel-empty">Reminder: Cardiology Specialist consultation is confirmed for Dec 02 at 10:00 AM.</p>
           </div>
         </details>
 
-        <a href="doctor-profile.html" class="doc-user-chip">
+        <a href="P.profile.html" class="doc-user-chip">
           <div class="doc-avatar" aria-hidden="true">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
               stroke-linecap="round" stroke-linejoin="round">
@@ -130,8 +131,8 @@
             </svg>
           </div>
           <div class="doc-user-meta">
-            <strong data-doc-name>Doctor</strong>
-            <span>Doctor Portal</span>
+            <strong data-pat-name>Patient</strong>
+            <span>Patient Portal</span>
           </div>
         </a>
       </div>
@@ -141,13 +142,13 @@
       <section class="doc-welcome">
         <div>
           <h1>My <span class="text-primary">Profile</span></h1>
-          <p>View and manage your personal and professional information.</p>
+          <p>View and update your personal contact and basic medical details.</p>
         </div>
       </section>
 
       <div class="profile-layout">
         <!-- Profile Summary Card -->
-        <section class="profile-card" aria-label="Doctor summary">
+        <section class="profile-card" aria-label="Patient summary">
           <div class="profile-cover"></div>
           <div class="profile-main-info">
             <div class="profile-avatar-lg" aria-hidden="true">
@@ -157,9 +158,9 @@
                 <circle cx="12" cy="7" r="4" />
               </svg>
             </div>
-            <h2 id="cardName">Doctor Account</h2>
-            <p class="profile-specialty" id="cardSpecialty">Medical Specialist</p>
-            <span class="badge badge-teal">Verified Doctor</span>
+            <h2 id="patCardName">Patient Account</h2>
+            <p class="profile-specialty" id="patCardGender">Patient Member</p>
+            <span class="badge badge-teal">Verified Patient</span>
           </div>
 
           <div class="profile-divider"></div>
@@ -175,7 +176,7 @@
               </div>
               <div>
                 <span>Email Address</span>
-                <p id="cardEmail">&mdash;</p>
+                <p id="patCardEmail">patient@medinova.com</p>
               </div>
             </div>
 
@@ -189,7 +190,7 @@
               </div>
               <div>
                 <span>Phone Number</span>
-                <p id="cardPhone">&mdash;</p>
+                <p id="patCardPhone">&mdash;</p>
               </div>
             </div>
 
@@ -197,13 +198,15 @@
               <div class="detail-icon" aria-hidden="true">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                   stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
-                  <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                  <line x1="16" y1="2" x2="16" y2="6" />
+                  <line x1="8" y1="2" x2="8" y2="6" />
+                  <line x1="3" y1="10" x2="21" y2="10" />
                 </svg>
               </div>
               <div>
-                <span>Experience</span>
-                <p id="cardExp">&mdash;</p>
+                <span>Date of Birth</span>
+                <p id="patCardDob">&mdash;</p>
               </div>
             </div>
 
@@ -211,74 +214,81 @@
               <div class="detail-icon" aria-hidden="true">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                   stroke-linecap="round" stroke-linejoin="round">
-                  <path
-                    d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3" />
-                  <path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4" />
-                  <circle cx="20" cy="10" r="2" />
+                  <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
                 </svg>
               </div>
               <div>
-                <span>Specialty</span>
-                <p id="cardSpecialty2">&mdash;</p>
+                <span>Blood Type</span>
+                <p id="patCardBlood">O+</p>
               </div>
             </div>
           </div>
         </section>
 
         <!-- Edit Profile Form Card -->
-        <section class="card" aria-labelledby="edit-doc-heading">
+        <section class="card" aria-labelledby="edit-pat-heading">
           <div class="panel-header">
             <div>
-              <h2 id="edit-doc-heading">Edit Profile</h2>
-              <p class="panel-subtitle">Update your personal and professional details.</p>
+              <h2 id="edit-pat-heading">Edit Personal Information</h2>
+              <p class="panel-subtitle">Keep your contact and medical preferences up to date.</p>
             </div>
           </div>
 
-          <form id="doctor-profile-form" class="auth-form">
+          <form id="patient-profile-form" action="#profile-saved" class="auth-form">
             <div class="form-row">
               <div class="form-group">
-                <label for="doctorFullName" class="form-label">Full Name</label>
-                <input type="text" id="doctorFullName" class="form-control" placeholder="Enter your full name" required>
+                <label for="patFullName" class="form-label">Full Name</label>
+                <input type="text" id="patFullName" class="form-control" placeholder="Enter your full name" required>
               </div>
 
               <div class="form-group">
-                <label for="doctorEmail" class="form-label">Email Address</label>
-                <input type="email" id="doctorEmail" class="form-control" placeholder="name@example.com" required>
+                <label for="patEmail" class="form-label">Email Address</label>
+                <input type="email" id="patEmail" class="form-control" placeholder="name@example.com" required>
               </div>
             </div>
 
             <div class="form-row">
               <div class="form-group">
-                <label for="doctorPhone" class="form-label">Phone Number</label>
-                <input type="tel" id="doctorPhone" class="form-control" placeholder="Enter your phone number" required>
+                <label for="patPhone" class="form-label">Phone Number</label>
+                <input type="tel" id="patPhone" class="form-control" placeholder="Enter your phone number" required>
               </div>
 
               <div class="form-group">
-                <label for="doctorSpecialty" class="form-label">Specialty</label>
-                <select id="doctorSpecialty" class="form-control" required>
-                  <option value="" selected disabled>Select specialty</option>
-                  <option value="cardiology">Cardiology</option>
-                  <option value="dermatology">Dermatology</option>
-                  <option value="pediatrics">Pediatrics</option>
-                  <option value="neurology">Neurology</option>
-                  <option value="orthopedics">Orthopedics</option>
-                  <option value="dentistry">Dentistry</option>
-                  <option value="ophthalmology">Ophthalmology</option>
-                  <option value="general">General Medicine</option>
+                <label for="patDob" class="form-label">Date of Birth</label>
+                <input type="date" id="patDob" class="form-control" required>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="patGender" class="form-label">Gender</label>
+                <select id="patGender" class="form-control" required>
+                  <option value="" selected disabled>Select gender</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="patBlood" class="form-label">Blood Type</label>
+                <select id="patBlood" class="form-control">
+                  <option value="" selected>Select blood type</option>
+                  <option value="A+">A+</option>
+                  <option value="A-">A-</option>
+                  <option value="B+">B+</option>
+                  <option value="B-">B-</option>
+                  <option value="AB+">AB+</option>
+                  <option value="AB-">AB-</option>
+                  <option value="O+">O+</option>
+                  <option value="O-">O-</option>
                 </select>
               </div>
             </div>
 
             <div class="form-group">
-              <label for="doctorExperience" class="form-label">Years of Experience</label>
-              <input type="number" id="doctorExperience" class="form-control" min="0" max="60"
-                placeholder="Enter years of experience">
-            </div>
-
-            <div class="form-group">
-              <label for="doctorBio" class="form-label">Professional Biography</label>
-              <textarea id="doctorBio" class="form-control" rows="4"
-                placeholder="Write a short professional biography..."></textarea>
+              <label for="patAllergies" class="form-label">Medical Notes &amp; Allergies</label>
+              <textarea id="patAllergies" class="form-control" rows="3"
+                placeholder="List any known allergies or medical notes..."></textarea>
             </div>
 
             <div class="form-actions-end">
@@ -292,7 +302,7 @@
   </div>
 
   <!-- Profile Saved Confirmation Modal (NFR05) -->
-  <div id="profile-saved" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title">
+  <div id="profile-saved" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pat-modal-title">
     <div class="modal-dialog modal-center">
       <div class="modal-icon-success" aria-hidden="true">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
@@ -300,8 +310,8 @@
           <polyline points="20 6 9 17 4 12" />
         </svg>
       </div>
-      <h2 id="profile-modal-title">Profile Updated</h2>
-      <p>Your profile details have been saved successfully.</p>
+      <h2 id="pat-modal-title">Profile Updated</h2>
+      <p>Your personal information has been saved successfully.</p>
       <div class="modal-actions">
         <a href="#" class="btn btn-primary">Done</a>
       </div>

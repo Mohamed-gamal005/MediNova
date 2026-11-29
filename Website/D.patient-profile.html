@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patients | MediNova</title>
+  <meta name="description" content="View assigned patients, contact information, and medical profiles on MediNova.">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="doctor-layout">
+  <input type="checkbox" id="doc-nav-toggle" class="doc-nav-checkbox" aria-label="Toggle sidebar menu">
+  <label for="doc-nav-toggle" class="doc-backdrop" aria-hidden="true"></label>
+
+  <!-- Doctor Sidebar -->
+  <aside class="doc-sidebar" aria-label="Doctor Navigation">
+    <a href="D.doctor-dashboard.html" class="brand doc-sidebar-brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 5v14M5 12h14" />
+        </svg>
+      </span>
+      <span>MediNova</span>
+    </a>
+
+    <nav class="doc-nav">
+      <a href="D.doctor-dashboard.html" class="doc-nav-link">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+          <polyline points="9 22 9 12 15 12 15 22" />
+        </svg>
+        <span>Dashboard</span>
+      </a>
+      <a href="D.doctor-profile.html" class="doc-nav-link">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+          <circle cx="12" cy="7" r="4" />
+        </svg>
+        <span>My Profile</span>
+      </a>
+      <a href="D.doctor-schedule.html" class="doc-nav-link">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+          <line x1="16" y1="2" x2="16" y2="6" />
+          <line x1="8" y1="2" x2="8" y2="6" />
+          <line x1="3" y1="10" x2="21" y2="10" />
+        </svg>
+        <span>My Schedule</span>
+      </a>
+      <a href="D.manage-availability.html" class="doc-nav-link">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" />
+          <polyline points="12 6 12 12 16 14" />
+        </svg>
+        <span>Manage Availability</span>
+      </a>
+      <a href="D.appointments.html" class="doc-nav-link">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+          <polyline points="22 4 12 14.01 9 11.01" />
+        </svg>
+        <span>Appointments</span>
+      </a>
+      <a href="D.patient-profile.html" class="doc-nav-link active">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+          <circle cx="9" cy="7" r="4" />
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+          <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+        </svg>
+        <span>Patients</span>
+      </a>
+    </nav>
+
+    <div class="doc-sidebar-bottom">
+      <a href="R.login.html" class="doc-logout-link">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+          <polyline points="16 17 21 12 16 7" />
+          <line x1="21" y1="12" x2="9" y2="12" />
+        </svg>
+        <span>Log Out</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="doc-main">
+    <header class="doc-topbar">
+      <div class="doc-topbar-left">
+        <label for="doc-nav-toggle" class="doc-hamburger" aria-label="Open Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round">
+            <path d="M3 6h18M3 12h18M3 18h18" />
+          </svg>
+        </label>
+        <h2>Patients</h2>
+      </div>
+
+      <div class="doc-topbar-right">
+        <details class="notif-dropdown">
+          <summary class="notif-trigger" aria-label="Notifications">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+              <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+            </svg>
+          </summary>
+          <div class="notif-panel" role="region" aria-label="Notifications">
+            <div class="notif-panel-header">Notifications</div>
+            <p class="notif-panel-empty">No new notifications yet. Schedule updates and bookings will appear here.</p>
+          </div>
+        </details>
+
+        <a href="D.doctor-profile.html" class="doc-user-chip">
+          <div class="doc-avatar" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+          </div>
+          <div class="doc-user-meta">
+            <strong data-doc-name>Doctor</strong>
+            <span>Doctor Portal</span>
+          </div>
+        </a>
+      </div>
+    </header>
+
+    <main class="doc-content">
+      <section class="doc-welcome">
+        <div>
+          <h1>My <span class="text-primary">Patients</span></h1>
+          <p>View assigned patients along with their personal, contact, and medical information.</p>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="patients-list-heading">
+        <div class="panel-header">
+          <div>
+            <h2 id="patients-list-heading">Patients List</h2>
+            <p class="panel-subtitle">Patients who have scheduled appointments with you.</p>
+          </div>
+        </div>
+
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Patient Name</th>
+                <th>Patient ID</th>
+                <th>Phone</th>
+                <th>Email</th>
+                <th>Medical Notes / Allergies</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td colspan="6" class="table-empty-cell">
+                  No patients assigned yet. Patient profiles and medical records will appear here once appointments are booked.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card" id="patientDetails" hidden aria-labelledby="patient-details-heading">
+        <div class="panel-header">
+          <div>
+            <h2 id="patient-details-heading">Patient Details</h2>
+            <p class="panel-subtitle">Personal, contact, and relevant medical information.</p>
+          </div>
+        </div>
+        <div class="profile-details">
+          <div class="detail-item">
+            <div>
+              <span>Patient Name</span>
+              <p id="patientName">&mdash;</p>
+            </div>
+          </div>
+          <div class="detail-item">
+            <div>
+              <span>Patient ID</span>
+              <p id="patientId">&mdash;</p>
+            </div>
+          </div>
+          <div class="detail-item">
+            <div>
+              <span>Phone</span>
+              <p id="patientPhone">&mdash;</p>
+            </div>
+          </div>
+          <div class="detail-item">
+            <div>
+              <span>Medical Condition</span>
+              <p id="patientCondition">&mdash;</p>
+            </div>
+          </div>
+          <div class="detail-item">
+            <div>
+              <span>Allergies</span>
+              <p id="patientAllergy">&mdash;</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+
+</html>

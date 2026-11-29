@@ -4,8 +4,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Doctor Dashboard | MediNova</title>
-  <meta name="description" content="MediNova Doctor Dashboard — View your clinic overview, schedule, and upcoming appointments.">
+  <title>Patient Dashboard | MediNova</title>
+  <meta name="description" content="MediNova Patient Dashboard — View upcoming visits, browse doctors, and book appointments.">
   <link rel="stylesheet" href="style.css">
 </head>
 
@@ -13,9 +13,9 @@
   <input type="checkbox" id="doc-nav-toggle" class="doc-nav-checkbox" aria-label="Toggle sidebar menu">
   <label for="doc-nav-toggle" class="doc-backdrop" aria-hidden="true"></label>
 
-  <!-- Doctor Sidebar -->
-  <aside class="doc-sidebar" aria-label="Doctor Navigation">
-    <a href="doctor-dashboard.html" class="brand doc-sidebar-brand">
+  <!-- Patient Sidebar -->
+  <aside class="doc-sidebar" aria-label="Patient Navigation">
+    <a href="P.patient-dashboard.html" class="brand doc-sidebar-brand">
       <span class="brand-mark" aria-hidden="true">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
           stroke-linecap="round" stroke-linejoin="round">
@@ -26,7 +26,7 @@
     </a>
 
     <nav class="doc-nav">
-      <a href="doctor-dashboard.html" class="doc-nav-link active">
+      <a href="P.patient-dashboard.html" class="doc-nav-link active">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
@@ -34,7 +34,7 @@
         </svg>
         <span>Dashboard</span>
       </a>
-      <a href="doctor-profile.html" class="doc-nav-link">
+      <a href="P.profile.html" class="doc-nav-link">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
@@ -42,33 +42,7 @@
         </svg>
         <span>My Profile</span>
       </a>
-      <a href="doctor-schedule.html" class="doc-nav-link">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-          <line x1="16" y1="2" x2="16" y2="6" />
-          <line x1="8" y1="2" x2="8" y2="6" />
-          <line x1="3" y1="10" x2="21" y2="10" />
-        </svg>
-        <span>My Schedule</span>
-      </a>
-      <a href="manage-availability.html" class="doc-nav-link">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="10" />
-          <polyline points="12 6 12 12 16 14" />
-        </svg>
-        <span>Manage Availability</span>
-      </a>
-      <a href="appointments.html" class="doc-nav-link">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
-          <polyline points="22 4 12 14.01 9 11.01" />
-        </svg>
-        <span>Appointments</span>
-      </a>
-      <a href="patient-profile.html" class="doc-nav-link">
+      <a href="P.doctors.html" class="doc-nav-link">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
@@ -76,12 +50,39 @@
           <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
           <path d="M16 3.13a4 4 0 0 1 0 7.75" />
         </svg>
-        <span>Patients</span>
+        <span>Doctors</span>
+      </a>
+      <a href="P.doctor-profile.html" class="doc-nav-link">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3" />
+          <path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4" />
+          <circle cx="20" cy="10" r="2" />
+        </svg>
+        <span>Doctor Details</span>
+      </a>
+      <a href="P.book-appointment.html" class="doc-nav-link">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+          <line x1="16" y1="2" x2="16" y2="6" />
+          <line x1="8" y1="2" x2="8" y2="6" />
+          <line x1="3" y1="10" x2="21" y2="10" />
+        </svg>
+        <span>Book Appointment</span>
+      </a>
+      <a href="P.my-appointments.html" class="doc-nav-link">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+          <polyline points="22 4 12 14.01 9 11.01" />
+        </svg>
+        <span>My Appointments</span>
       </a>
     </nav>
 
     <div class="doc-sidebar-bottom">
-      <a href="login.html" class="doc-logout-link">
+      <a href="R.login.html" class="doc-logout-link">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
@@ -117,11 +118,11 @@
           </summary>
           <div class="notif-panel" role="region" aria-label="Notifications">
             <div class="notif-panel-header">Notifications</div>
-            <p class="notif-panel-empty">No new notifications yet. Schedule updates and bookings will appear here.</p>
+            <p class="notif-panel-empty">Reminder: Cardiology Specialist consultation is confirmed for Dec 02 at 10:00 AM.</p>
           </div>
         </details>
 
-        <a href="doctor-profile.html" class="doc-user-chip">
+        <a href="P.profile.html" class="doc-user-chip">
           <div class="doc-avatar" aria-hidden="true">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
               stroke-linecap="round" stroke-linejoin="round">
@@ -130,8 +131,8 @@
             </svg>
           </div>
           <div class="doc-user-meta">
-            <strong data-doc-name>Doctor</strong>
-            <span>Doctor Portal</span>
+            <strong data-pat-name>Patient</strong>
+            <span>Patient Portal</span>
           </div>
         </a>
       </div>
@@ -141,16 +142,32 @@
       <!-- Welcome Banner -->
       <section class="doc-welcome">
         <div>
-          <h1>Welcome Back, <span class="text-primary" data-doc-name>Doctor</span>!</h1>
-          <p>Here is an overview of your clinic schedule and appointments today.</p>
+          <h1>Welcome Back, <span class="text-primary" data-pat-name>Patient</span>!</h1>
+          <p>Browse doctors by specialty, pick an available slot, and manage your clinic visits.</p>
         </div>
-        <a href="manage-availability.html" class="btn btn-primary btn-sm">Manage Availability</a>
+        <a href="P.book-appointment.html" class="btn btn-primary btn-sm">Book Appointment</a>
       </section>
 
       <!-- 4 Summary Stat Cards -->
-      <section class="doc-stats-4" aria-label="Clinic summary">
+      <section class="doc-stats-4" aria-label="Patient summary">
         <article class="card stat-card">
           <div class="stat-card-icon stat-icon-teal" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+            </svg>
+          </div>
+          <div>
+            <div class="stat-card-value">2</div>
+            <div class="stat-card-label">Upcoming Visits</div>
+          </div>
+        </article>
+
+        <article class="card stat-card">
+          <div class="stat-card-icon stat-icon-success" aria-hidden="true">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
               stroke-linecap="round" stroke-linejoin="round">
               <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
@@ -158,8 +175,8 @@
             </svg>
           </div>
           <div>
-            <div class="stat-card-value">0</div>
-            <div class="stat-card-label">Total Appointments</div>
+            <div class="stat-card-value">1</div>
+            <div class="stat-card-label">Completed Visits</div>
           </div>
         </article>
 
@@ -172,8 +189,8 @@
             </svg>
           </div>
           <div>
-            <div class="stat-card-value">0</div>
-            <div class="stat-card-label">Total Patients</div>
+            <div class="stat-card-value">6</div>
+            <div class="stat-card-label">Available Doctors</div>
           </div>
         </article>
 
@@ -182,114 +199,104 @@
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
               stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="10" />
-              <polyline points="12 6 12 12 16 14" />
+              <line x1="12" y1="8" x2="12" y2="16" />
+              <line x1="8" y1="12" x2="16" y2="12" />
             </svg>
           </div>
           <div>
-            <div class="stat-card-value">0</div>
-            <div class="stat-card-label">Upcoming Appointments</div>
-          </div>
-        </article>
-
-        <article class="card stat-card">
-          <div class="stat-card-icon stat-icon-teal" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-              <line x1="16" y1="2" x2="16" y2="6" />
-              <line x1="8" y1="2" x2="8" y2="6" />
-              <line x1="3" y1="10" x2="21" y2="10" />
-            </svg>
-          </div>
-          <div>
-            <div class="stat-card-value" id="dashWorkingDays">0</div>
-            <div class="stat-card-label">Working Days</div>
+            <div class="stat-card-value">8</div>
+            <div class="stat-card-label">Specialties</div>
           </div>
         </article>
       </section>
 
       <!-- Upcoming Appointments Table -->
-      <section class="card" aria-labelledby="doc-upcoming-heading">
+      <section class="card" aria-labelledby="pat-upcoming-heading">
         <div class="panel-header">
           <div>
-            <h2 id="doc-upcoming-heading">Upcoming Appointments</h2>
-            <p class="panel-subtitle">Your next scheduled patient appointments.</p>
+            <h2 id="pat-upcoming-heading">Upcoming Appointments</h2>
+            <p class="panel-subtitle">Your next scheduled clinic consultations.</p>
           </div>
-          <a href="appointments.html" class="auth-link">View All &rarr;</a>
+          <a href="P.my-appointments.html" class="auth-link">View All &rarr;</a>
         </div>
 
         <div class="data-table-wrap">
           <table class="data-table">
             <thead>
               <tr>
-                <th>Patient Name</th>
+                <th>Specialist</th>
+                <th>Department</th>
                 <th>Date</th>
-                <th>Time</th>
-                <th>Reason for Visit</th>
+                <th>Time Slot</th>
+                <th>Payment</th>
                 <th>Status</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td colspan="5" class="table-empty-cell">
-                  No upcoming appointments scheduled yet.
-                </td>
+                <td>Cardiology Specialist</td>
+                <td>Cardiology</td>
+                <td>02 Dec 2026</td>
+                <td>10:00 AM</td>
+                <td>Credit / Debit Card</td>
+                <td><span class="badge badge-success">Confirmed</span></td>
+              </tr>
+              <tr>
+                <td>Dermatology Specialist</td>
+                <td>Dermatology</td>
+                <td>04 Dec 2026</td>
+                <td>01:30 PM</td>
+                <td>Cash at Clinic</td>
+                <td><span class="badge badge-warning">Pending</span></td>
               </tr>
             </tbody>
           </table>
         </div>
       </section>
 
-      <!-- Today's Overview -->
-      <section aria-labelledby="today-overview-heading">
+      <!-- Browse by Specialty Shortcuts -->
+      <section class="card" aria-labelledby="pat-spec-heading">
         <div class="panel-header">
           <div>
-            <h2 id="today-overview-heading">Today's Overview</h2>
-            <p class="panel-subtitle">Quick summary of today's appointments.</p>
+            <h2 id="pat-spec-heading">Browse Doctors by Specialty</h2>
+            <p class="panel-subtitle">Choose a department to explore doctors and open appointment slots.</p>
           </div>
+          <a href="P.doctors.html" class="auth-link">All Doctors &rarr;</a>
         </div>
 
-        <div class="doc-stats-3">
-          <article class="card stat-card">
-            <div class="stat-card-icon stat-icon-teal" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-                <line x1="3" y1="10" x2="21" y2="10" />
-              </svg>
-            </div>
-            <div>
-              <div class="stat-card-value">0</div>
-              <div class="stat-card-label">Total Today</div>
-            </div>
-          </article>
-
-          <article class="card stat-card">
-            <div class="stat-card-icon stat-icon-success" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="20 6 9 17 4 12" />
-              </svg>
-            </div>
-            <div>
-              <div class="stat-card-value">0</div>
-              <div class="stat-card-label">Completed</div>
-            </div>
-          </article>
-
-          <article class="card stat-card">
-            <div class="stat-card-icon stat-icon-muted" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10" />
-                <polyline points="12 6 12 12 16 14" />
-              </svg>
-            </div>
-            <div>
-              <div class="stat-card-value">0</div>
-              <div class="stat-card-label">Remaining</div>
-            </div>
-          </article>
+        <div class="specialty-chip-grid">
+          <a href="P.doctors.html" class="specialty-chip">
+            <span>Cardiology</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+          <a href="P.doctors.html" class="specialty-chip">
+            <span>Dermatology</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+          <a href="P.doctors.html" class="specialty-chip">
+            <span>Pediatrics</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+          <a href="P.doctors.html" class="specialty-chip">
+            <span>Neurology</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+          <a href="P.doctors.html" class="specialty-chip">
+            <span>Orthopedics</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+          <a href="P.doctors.html" class="specialty-chip">
+            <span>Dentistry</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+          <a href="P.doctors.html" class="specialty-chip">
+            <span>Ophthalmology</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+          <a href="P.doctors.html" class="specialty-chip">
+            <span>General Medicine</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
         </div>
       </section>
     </main>
