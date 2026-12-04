@@ -1,17 +1,9 @@
-/* ==========================================================================
-   MediNova Clinic — Shared Design System & Landing Page Styles
-   CSS-First Architecture (Light Mode & Responsive Breakpoints)
-   ========================================================================== */
-
 :root {
-  /* Light Mode Palette */
   --bg-page: #F8FAFC;
   --bg-surface: #FFFFFF;
   --bg-subtle: #F1F5F9;
-  --bg-elevated: #FFFFFF;
   --text-primary: #0F172A;
   --text-muted: #475569;
-  --text-light: #64748B;
 
   --primary: #0D9488;
   --primary-hover: #0F766E;
@@ -25,8 +17,6 @@
   --border: #E2E8F0;
   --border-strong: #CBD5E1;
 
-  /* Semantic Status Colors */
-  --status-success: #10B981;
   --status-success-bg: #D1FAE5;
   --status-success-text: #065F46;
 
@@ -38,7 +28,6 @@
   --status-danger-bg: #FEE2E2;
   --status-danger-text: #991B1B;
 
-  /* Effects & Layout */
   --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
   --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.07);
   --shadow-lg: 0 14px 32px rgba(15, 23, 42, 0.1);
@@ -50,7 +39,42 @@
   --transition: 0.2s ease;
 }
 
-/* ---------- Reset & Base ---------- */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-page: #0B1120;
+  --bg-surface: #111827;
+  --bg-subtle: #1E293B;
+  --text-primary: #F1F5F9;
+  --text-muted: #94A3B8;
+
+  --primary: #14B8A6;
+  --primary-hover: #0D9488;
+  --primary-soft: rgba(20, 184, 166, 0.16);
+  --primary-soft-text: #5EEAD4;
+
+  --accent: #38BDF8;
+  --accent-soft: rgba(56, 189, 248, 0.16);
+  --accent-soft-text: #7DD3FC;
+
+  --border: #1E293B;
+  --border-strong: #334155;
+
+  --status-success-bg: rgba(16, 185, 129, 0.16);
+  --status-success-text: #6EE7B7;
+
+  --status-warning: #FBBF24;
+  --status-warning-bg: rgba(245, 158, 11, 0.16);
+  --status-warning-text: #FCD34D;
+
+  --status-danger: #F87171;
+  --status-danger-bg: rgba(239, 68, 68, 0.16);
+  --status-danger-text: #FCA5A5;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 14px 32px rgba(0, 0, 0, 0.6);
+}
+
 *,
 *::before,
 *::after {
@@ -97,7 +121,6 @@ textarea {
   outline-offset: 2px;
 }
 
-/* ---------- Layout Helpers ---------- */
 .container {
   width: 100%;
   max-width: 1200px;
@@ -150,14 +173,6 @@ textarea {
   letter-spacing: -0.02em;
 }
 
-.section-subtitle {
-  color: var(--text-muted);
-  font-size: 1rem;
-  margin-top: 0.5rem;
-  max-width: 600px;
-}
-
-/* ---------- Shared Components: Buttons ---------- */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -185,11 +200,6 @@ textarea {
 .btn-lg {
   padding: 0.85rem 1.65rem;
   font-size: 1rem;
-}
-
-.btn-pill {
-  border-radius: var(--radius-pill);
-  padding-inline: 1.75rem;
 }
 
 .btn-block {
@@ -233,8 +243,6 @@ textarea {
   color: var(--text-primary);
 }
 
-/* From Uiverse.io by cssbuttons-io - https://uiverse.io/cssbuttons-io/calm-tiger-42
-   MIT License, Copyright (c) cssbuttons-io (cssbuttons.io) */
 .uiverse-wave-btn {
   display: inline-flex;
   align-items: center;
@@ -301,7 +309,6 @@ textarea {
   transform: translateX(-50%) scaleY(1.3) scaleX(0.8);
 }
 
-/* ---------- Shared Components: Badges ---------- */
 .badge {
   display: inline-flex;
   align-items: center;
@@ -316,11 +323,6 @@ textarea {
 .badge-teal {
   background-color: var(--primary-soft);
   color: var(--primary-soft-text);
-}
-
-.badge-sky {
-  background-color: var(--accent-soft);
-  color: var(--accent-soft-text);
 }
 
 .badge-success {
@@ -344,7 +346,6 @@ textarea {
   border: 1px solid var(--border);
 }
 
-/* ---------- Shared Components: Cards & Forms ---------- */
 .card {
   background-color: var(--bg-surface);
   border: 1px solid var(--border);
@@ -389,7 +390,6 @@ textarea {
   box-shadow: 0 0 0 3px var(--primary-soft);
 }
 
-/* ---------- Shared Components: Alerts (NFR03) ---------- */
 .alert {
   display: flex;
   align-items: flex-start;
@@ -412,19 +412,12 @@ textarea {
   color: var(--status-success-text);
 }
 
-.alert-warning {
-  background-color: var(--status-warning-bg);
-  border-color: rgba(245, 158, 11, 0.3);
-  color: var(--status-warning-text);
-}
-
 .alert-danger {
   background-color: var(--status-danger-bg);
   border-color: rgba(239, 68, 68, 0.3);
   color: var(--status-danger-text);
 }
 
-/* ---------- Pure-CSS :target Modal Framework (NFR05) ---------- */
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -499,7 +492,6 @@ textarea {
   margin-top: 0.5rem;
 }
 
-/* ---------- Header & Navigation + Pure-CSS Mobile Drawer ---------- */
 .site-header {
   position: sticky;
   top: 0;
@@ -536,11 +528,6 @@ textarea {
   display: grid;
   place-items: center;
   flex-shrink: 0;
-}
-
-.brand-sub {
-  font-weight: 500;
-  color: var(--primary);
 }
 
 .nav-checkbox {
@@ -597,24 +584,6 @@ textarea {
   gap: 0.6rem;
 }
 
-/* ---------- Shared Avatars ---------- */
-.avatar {
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  font-weight: 700;
-  font-size: 1.05rem;
-  flex-shrink: 0;
-}
-
-.avatar-teal {
-  background: linear-gradient(135deg, #0D9488, #0EA5E9);
-  color: #FFFFFF;
-}
-
-/* ---------- Left-Aligned Hero + Illustration ---------- */
 .welcome-hero {
   padding-block: 3.25rem 3rem;
   background: linear-gradient(135deg, #EFF6FF 0%, #E0F2FE 48%, #CCFBF1 100%);
@@ -637,8 +606,6 @@ textarea {
   gap: 1rem;
 }
 
-/* From Uiverse.io by andrew-manzyk - https://uiverse.io/andrew-manzyk/angry-fireant-48
-   MIT License, Copyright (c) andrew-manzyk (Andrew Manzyk) */
 .uiverse-morph-loader {
   --main-color: var(--primary);
   transform: scale(1);
@@ -684,16 +651,19 @@ textarea {
     transform: scale(1) translateX(0px) translateY(0px);
     opacity: 0;
   }
+
   10% {
     stroke-width: 5;
     transform: scale(1.05) translateX(-2.25px) translateY(-2.25px);
     opacity: 0.3;
   }
+
   30% {
     stroke-width: 10;
     transform: scale(1.1) translateX(-4.5px) translateY(-4.5px);
     opacity: 0;
   }
+
   100% {
     stroke-width: 0;
     transform: scale(1) translateX(0px) translateY(0px);
@@ -703,39 +673,38 @@ textarea {
 
 @keyframes uiverse-morph-shape {
   0% {
-    d: path(
-      "M10,20 C10,17.24 11.12,14.74 12.93,12.93 L12.93,12.93 C14.74,11.12 17.24,10 20,10 L80,10 C82.76,10 85.26,11.12 87.07,12.93 L87.07,12.93 C88.88,14.74 90,17.24 90,20 L90,80 C90,82.76 88.88,85.26 87.07,87.07 L87.07,87.07 C85.26,88.88 82.76,90 80,90 L20,90 C17.24,90 14.74,88.88 12.93,87.07 L12.93,87.07 C11.12,85.26 10,82.76 10,80Z M68,50 C68,45.02 65.98,40.52 62.72,37.27 L62.72,37.27 C59.47,34.01 54.97,32 50,32 L50,32 C45.02,32 40.52,34.01 37.27,37.27 L37.27,37.27 C34.01,40.52 32,45.02 32,50 L32,50 C32,54.97 34.01,59.47 37.27,62.72 L37.27,62.72 C40.52,65.98 45.02,68 50,68 L50,68 C54.97,68 59.47,65.98 62.72,62.72 L62.72,62.72 C65.98,59.47 68,54.97 68,50Z"
-    );
+    d: path("M10,20 C10,17.24 11.12,14.74 12.93,12.93 L12.93,12.93 C14.74,11.12 17.24,10 20,10 L80,10 C82.76,10 85.26,11.12 87.07,12.93 L87.07,12.93 C88.88,14.74 90,17.24 90,20 L90,80 C90,82.76 88.88,85.26 87.07,87.07 L87.07,87.07 C85.26,88.88 82.76,90 80,90 L20,90 C17.24,90 14.74,88.88 12.93,87.07 L12.93,87.07 C11.12,85.26 10,82.76 10,80Z M68,50 C68,45.02 65.98,40.52 62.72,37.27 L62.72,37.27 C59.47,34.01 54.97,32 50,32 L50,32 C45.02,32 40.52,34.01 37.27,37.27 L37.27,37.27 C34.01,40.52 32,45.02 32,50 L32,50 C32,54.97 34.01,59.47 37.27,62.72 L37.27,62.72 C40.52,65.98 45.02,68 50,68 L50,68 C54.97,68 59.47,65.98 62.72,62.72 L62.72,62.72 C65.98,59.47 68,54.97 68,50Z"
+      );
   }
+
   10% {
-    d: path(
-      "M10,20 C10,17.24 11.12,14.74 12.93,12.93 L12.93,12.93 C14.74,11.12 17.24,10 20,10 L80,10 C82.76,10 85.26,11.12 87.07,12.93 L87.07,12.93 C88.88,14.74 90,17.24 90,20 L90,80 C90,82.76 88.88,85.26 87.07,87.07 L87.07,87.07 C85.26,88.88 82.76,90 80,90 L20,90 C17.24,90 14.74,88.88 12.93,87.07 L12.93,87.07 C11.12,85.26 10,82.76 10,80Z M68,50 C68,45.02 65.98,40.52 62.72,37.27 L62.72,37.27 C59.47,34.01 54.97,32 50,32 L50,32 C45.02,32 40.52,34.01 37.27,37.27 L37.27,37.27 C34.01,40.52 32,45.02 32,50 L32,50 C32,54.97 34.01,59.47 37.27,62.72 L37.27,62.72 C40.52,65.98 45.02,68 50,68 L50,68 C54.97,68 59.47,65.98 62.72,62.72 L62.72,62.72 C65.98,59.47 68,54.97 68,50Z"
-    );
+    d: path("M10,20 C10,17.24 11.12,14.74 12.93,12.93 L12.93,12.93 C14.74,11.12 17.24,10 20,10 L80,10 C82.76,10 85.26,11.12 87.07,12.93 L87.07,12.93 C88.88,14.74 90,17.24 90,20 L90,80 C90,82.76 88.88,85.26 87.07,87.07 L87.07,87.07 C85.26,88.88 82.76,90 80,90 L20,90 C17.24,90 14.74,88.88 12.93,87.07 L12.93,87.07 C11.12,85.26 10,82.76 10,80Z M68,50 C68,45.02 65.98,40.52 62.72,37.27 L62.72,37.27 C59.47,34.01 54.97,32 50,32 L50,32 C45.02,32 40.52,34.01 37.27,37.27 L37.27,37.27 C34.01,40.52 32,45.02 32,50 L32,50 C32,54.97 34.01,59.47 37.27,62.72 L37.27,62.72 C40.52,65.98 45.02,68 50,68 L50,68 C54.97,68 59.47,65.98 62.72,62.72 L62.72,62.72 C65.98,59.47 68,54.97 68,50Z"
+      );
   }
+
   33% {
-    d: path(
-      "M10,37.57 C10,34.92 11.05,32.37 12.92,30.5 L30.5,12.92 C32.37,11.05 34.92,10 37.57,10 L62.42,10 C65.07,10 67.62,11.05 69.49,12.92 L87.07,30.5 C88.94,32.37 90,34.92 90,37.57 L90,62.42 C90,65.07 88.94,67.62 87.07,69.49 L69.49,87.07 C67.62,88.94 65.07,90 62.42,90 L37.57,90 C34.92,90 32.37,88.94 30.5,87.07 L12.92,69.49 C11.05,67.62 10,65.07 10,62.42Z M68,50 C68,49.12 67.66,48.24 66.99,47.57 L52.42,33 C51.75,32.33 50.87,32 50,32 L50,32 C49.12,32 48.24,32.33 47.57,33 L33,47.57 C32.33,48.24 32,49.12 32,50 L32,50 C32,50.87 32.33,51.75 33,52.42 L47.57,66.99 C48.24,67.66 49.12,68 50,68 L50,68 C50.87,68 51.75,67.66 52.42,66.99 L66.99,52.42 C67.66,51.75 68,50.87 68,50Z"
-    );
+    d: path("M10,37.57 C10,34.92 11.05,32.37 12.92,30.5 L30.5,12.92 C32.37,11.05 34.92,10 37.57,10 L62.42,10 C65.07,10 67.62,11.05 69.49,12.92 L87.07,30.5 C88.94,32.37 90,34.92 90,37.57 L90,62.42 C90,65.07 88.94,67.62 87.07,69.49 L69.49,87.07 C67.62,88.94 65.07,90 62.42,90 L37.57,90 C34.92,90 32.37,88.94 30.5,87.07 L12.92,69.49 C11.05,67.62 10,65.07 10,62.42Z M68,50 C68,49.12 67.66,48.24 66.99,47.57 L52.42,33 C51.75,32.33 50.87,32 50,32 L50,32 C49.12,32 48.24,32.33 47.57,33 L33,47.57 C32.33,48.24 32,49.12 32,50 L32,50 C32,50.87 32.33,51.75 33,52.42 L47.57,66.99 C48.24,67.66 49.12,68 50,68 L50,68 C50.87,68 51.75,67.66 52.42,66.99 L66.99,52.42 C67.66,51.75 68,50.87 68,50Z"
+      );
   }
+
   43% {
-    d: path(
-      "M10,37.57 C10,34.92 11.05,32.37 12.92,30.5 L30.5,12.92 C32.37,11.05 34.92,10 37.57,10 L62.42,10 C65.07,10 67.62,11.05 69.49,12.92 L87.07,30.5 C88.94,32.37 90,34.92 90,37.57 L90,62.42 C90,65.07 88.94,67.62 87.07,69.49 L69.49,87.07 C67.62,88.94 65.07,90 62.42,90 L37.57,90 C34.92,90 32.37,88.94 30.5,87.07 L12.92,69.49 C11.05,67.62 10,65.07 10,62.42Z M68,50 C68,49.12 67.66,48.24 66.99,47.57 L52.42,33 C51.75,32.33 50.87,32 50,32 L50,32 C49.12,32 48.24,32.33 47.57,33 L33,47.57 C32.33,48.24 32,49.12 32,50 L32,50 C32,50.87 32.33,51.75 33,52.42 L47.57,66.99 C48.24,67.66 49.12,68 50,68 L50,68 C50.87,68 51.75,67.66 52.42,66.99 L66.99,52.42 C67.66,51.75 68,50.87 68,50Z"
-    );
+    d: path("M10,37.57 C10,34.92 11.05,32.37 12.92,30.5 L30.5,12.92 C32.37,11.05 34.92,10 37.57,10 L62.42,10 C65.07,10 67.62,11.05 69.49,12.92 L87.07,30.5 C88.94,32.37 90,34.92 90,37.57 L90,62.42 C90,65.07 88.94,67.62 87.07,69.49 L69.49,87.07 C67.62,88.94 65.07,90 62.42,90 L37.57,90 C34.92,90 32.37,88.94 30.5,87.07 L12.92,69.49 C11.05,67.62 10,65.07 10,62.42Z M68,50 C68,49.12 67.66,48.24 66.99,47.57 L52.42,33 C51.75,32.33 50.87,32 50,32 L50,32 C49.12,32 48.24,32.33 47.57,33 L33,47.57 C32.33,48.24 32,49.12 32,50 L32,50 C32,50.87 32.33,51.75 33,52.42 L47.57,66.99 C48.24,67.66 49.12,68 50,68 L50,68 C50.87,68 51.75,67.66 52.42,66.99 L66.99,52.42 C67.66,51.75 68,50.87 68,50Z"
+      );
   }
+
   66% {
-    d: path(
-      "M10,50 C10,38.95 14.48,28.95 21.72,21.72 L21.72,21.72 C28.95,14.48 38.95,10 50,10 L50,10 C61.05,10 71.05,14.48 78.28,21.72 L78.28,21.72 C85.52,28.95 90,38.95 90,50 L90,50 C90,61.05 85.52,71.05 78.28,78.28 L78.28,78.28 C71.05,85.52 61.05,90 50,90 L50,90 C38.95,90 28.95,85.52 21.72,78.28 L21.72,78.28 C14.48,71.05 10,61.05 10,50Z M63.72,39.7 C63.72,38.75 63.34,37.9 62.71,37.28 L62.71,37.28 C62.09,36.65 61.24,36.27 60.29,36.27 L39.7,36.27 C38.75,36.27 37.9,36.65 37.28,37.28 L37.28,37.28 C36.65,37.9 36.27,38.75 36.27,39.7 L36.27,60.29 C36.27,61.24 36.65,62.09 37.28,62.71 L37.28,62.71 C37.9,63.34 38.75,63.72 39.7,63.72 L60.29,63.72 C61.24,63.72 62.09,63.34 62.71,62.71 L62.71,62.71 C63.34,62.09 63.72,61.24 63.72,60.29Z"
-    );
+    d: path("M10,50 C10,38.95 14.48,28.95 21.72,21.72 L21.72,21.72 C28.95,14.48 38.95,10 50,10 L50,10 C61.05,10 71.05,14.48 78.28,21.72 L78.28,21.72 C85.52,28.95 90,38.95 90,50 L90,50 C90,61.05 85.52,71.05 78.28,78.28 L78.28,78.28 C71.05,85.52 61.05,90 50,90 L50,90 C38.95,90 28.95,85.52 21.72,78.28 L21.72,78.28 C14.48,71.05 10,61.05 10,50Z M63.72,39.7 C63.72,38.75 63.34,37.9 62.71,37.28 L62.71,37.28 C62.09,36.65 61.24,36.27 60.29,36.27 L39.7,36.27 C38.75,36.27 37.9,36.65 37.28,37.28 L37.28,37.28 C36.65,37.9 36.27,38.75 36.27,39.7 L36.27,60.29 C36.27,61.24 36.65,62.09 37.28,62.71 L37.28,62.71 C37.9,63.34 38.75,63.72 39.7,63.72 L60.29,63.72 C61.24,63.72 62.09,63.34 62.71,62.71 L62.71,62.71 C63.34,62.09 63.72,61.24 63.72,60.29Z"
+      );
   }
+
   76% {
-    d: path(
-      "M10,50 C10,38.95 14.48,28.95 21.72,21.72 L21.72,21.72 C28.95,14.48 38.95,10 50,10 L50,10 C61.05,10 71.05,14.48 78.28,21.72 L78.28,21.72 C85.52,28.95 90,38.95 90,50 L90,50 C90,61.05 85.52,71.05 78.28,78.28 L78.28,78.28 C71.05,85.52 61.05,90 50,90 L50,90 C38.95,90 28.95,85.52 21.72,78.28 L21.72,78.28 C14.48,71.05 10,61.05 10,50Z M63.72,39.7 C63.72,38.75 63.34,37.9 62.71,37.28 L62.71,37.28 C62.09,36.65 61.24,36.27 60.29,36.27 L39.7,36.27 C38.75,36.27 37.9,36.65 37.28,37.28 L37.28,37.28 C36.65,37.9 36.27,38.75 36.27,39.7 L36.27,60.29 C36.27,61.24 36.65,62.09 37.28,62.71 L37.28,62.71 C37.9,63.34 38.75,63.72 39.7,63.72 L60.29,63.72 C61.24,63.72 62.09,63.34 62.71,62.71 L62.71,62.71 C63.34,62.09 63.72,61.24 63.72,60.29Z"
-    );
+    d: path("M10,50 C10,38.95 14.48,28.95 21.72,21.72 L21.72,21.72 C28.95,14.48 38.95,10 50,10 L50,10 C61.05,10 71.05,14.48 78.28,21.72 L78.28,21.72 C85.52,28.95 90,38.95 90,50 L90,50 C90,61.05 85.52,71.05 78.28,78.28 L78.28,78.28 C71.05,85.52 61.05,90 50,90 L50,90 C38.95,90 28.95,85.52 21.72,78.28 L21.72,78.28 C14.48,71.05 10,61.05 10,50Z M63.72,39.7 C63.72,38.75 63.34,37.9 62.71,37.28 L62.71,37.28 C62.09,36.65 61.24,36.27 60.29,36.27 L39.7,36.27 C38.75,36.27 37.9,36.65 37.28,37.28 L37.28,37.28 C36.65,37.9 36.27,38.75 36.27,39.7 L36.27,60.29 C36.27,61.24 36.65,62.09 37.28,62.71 L37.28,62.71 C37.9,63.34 38.75,63.72 39.7,63.72 L60.29,63.72 C61.24,63.72 62.09,63.34 62.71,62.71 L62.71,62.71 C63.34,62.09 63.72,61.24 63.72,60.29Z"
+      );
   }
+
   100% {
-    d: path(
-      "M10,20 C10,17.24 11.12,14.74 12.93,12.93 L12.93,12.93 C14.74,11.12 17.24,10 20,10 L80,10 C82.76,10 85.26,11.12 87.07,12.93 L87.07,12.93 C88.88,14.74 90,17.24 90,20 L90,80 C90,82.76 88.88,85.26 87.07,87.07 L87.07,87.07 C85.26,88.88 82.76,90 80,90 L20,90 C17.24,90 14.74,88.88 12.93,87.07 L12.93,87.07 C11.12,85.26 10,82.76 10,80Z M68,50 C68,45.02 65.98,40.52 62.72,37.27 L62.72,37.27 C59.47,34.01 54.97,32 50,32 L50,32 C45.02,32 40.52,34.01 37.27,37.27 L37.27,37.27 C34.01,40.52 32,45.02 32,50 L32,50 C32,54.97 34.01,59.47 37.27,62.72 L37.27,62.72 C40.52,65.98 45.02,68 50,68 L50,68 C54.97,68 59.47,65.98 62.72,62.72 L62.72,62.72 C65.98,59.47 68,54.97 68,50Z"
-    );
+    d: path("M10,20 C10,17.24 11.12,14.74 12.93,12.93 L12.93,12.93 C14.74,11.12 17.24,10 20,10 L80,10 C82.76,10 85.26,11.12 87.07,12.93 L87.07,12.93 C88.88,14.74 90,17.24 90,20 L90,80 C90,82.76 88.88,85.26 87.07,87.07 L87.07,87.07 C85.26,88.88 82.76,90 80,90 L20,90 C17.24,90 14.74,88.88 12.93,87.07 L12.93,87.07 C11.12,85.26 10,82.76 10,80Z M68,50 C68,45.02 65.98,40.52 62.72,37.27 L62.72,37.27 C59.47,34.01 54.97,32 50,32 L50,32 C45.02,32 40.52,34.01 37.27,37.27 L37.27,37.27 C34.01,40.52 32,45.02 32,50 L32,50 C32,54.97 34.01,59.47 37.27,62.72 L37.27,62.72 C40.52,65.98 45.02,68 50,68 L50,68 C54.97,68 59.47,65.98 62.72,62.72 L62.72,62.72 C65.98,59.47 68,54.97 68,50Z"
+      );
   }
 }
 
@@ -781,7 +750,6 @@ textarea {
   filter: drop-shadow(0 22px 38px rgba(13, 148, 136, 0.18));
 }
 
-/* ---------- Our Offerings (3 Cards) ---------- */
 .offerings-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -853,7 +821,6 @@ textarea {
   color: var(--text-muted);
 }
 
-/* ---------- Empty State & Compact Reviews ---------- */
 .section-compact {
   padding-block: 2.25rem;
 }
@@ -921,7 +888,6 @@ textarea {
   max-width: none;
 }
 
-/* ---------- Compact Footer ---------- */
 .site-footer {
   background-color: var(--bg-surface);
   border-top: 1px solid var(--border);
@@ -961,7 +927,6 @@ textarea {
   color: var(--primary);
 }
 
-/* ---------- Authentication Pages (Login / Register) ---------- */
 .auth-main {
   min-height: calc(100vh - var(--header-height));
   display: flex;
@@ -1020,65 +985,6 @@ textarea {
   gap: 1.15rem;
 }
 
-.doctor-only-fields {
-  display: none;
-}
-
-#register-form:has(#reg-role-doctor:checked) .patient-only-fields {
-  display: none;
-}
-
-#register-form:has(#reg-role-doctor:checked) .doctor-only-fields {
-  display: flex;
-}
-
-.role-selector {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 4px;
-  padding: 4px;
-  background-color: var(--bg-subtle);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-}
-
-.role-option input {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.role-option label {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  padding: 0.55rem 0.5rem;
-  border-radius: 6px;
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--text-muted);
-  cursor: pointer;
-  transition: background-color var(--transition), color var(--transition), box-shadow var(--transition);
-  user-select: none;
-}
-
-.role-option label:hover {
-  color: var(--text-primary);
-}
-
-.role-option input:checked + label {
-  background-color: var(--bg-surface);
-  color: var(--primary);
-  font-weight: 700;
-  box-shadow: var(--shadow-sm);
-}
-
-.role-option input:focus-visible + label {
-  outline: 2px solid var(--accent);
-  outline-offset: 1px;
-}
-
 .auth-footer {
   margin-top: 1.5rem;
   padding-top: 1.25rem;
@@ -1097,7 +1003,6 @@ textarea {
   text-decoration: underline;
 }
 
-/* ---------- Dashboard & Portal Layout ---------- */
 .notif-dropdown {
   position: relative;
 }
@@ -1153,47 +1058,6 @@ textarea {
   color: var(--text-muted);
 }
 
-.dash-main {
-  padding-block: 2.25rem 3.5rem;
-  min-height: calc(100vh - var(--header-height) - 68px);
-}
-
-.dash-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1.25rem;
-  margin-bottom: 1.75rem;
-}
-
-.dash-header h1 {
-  font-size: clamp(1.6rem, 2.5vw, 2.05rem);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
-  margin-top: 0.45rem;
-}
-
-.dash-header p {
-  font-size: 0.95rem;
-  color: var(--text-muted);
-  margin-top: 0.25rem;
-}
-
-.dash-header-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-}
-
-.dash-stats-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.25rem;
-  margin-bottom: 1.75rem;
-}
-
 .stat-card {
   display: flex;
   align-items: center;
@@ -1237,13 +1101,6 @@ textarea {
   margin-top: 0.2rem;
 }
 
-.dash-grid {
-  display: grid;
-  grid-template-columns: 1.65fr 1fr;
-  gap: 1.5rem;
-  align-items: start;
-}
-
 .dash-col {
   display: flex;
   flex-direction: column;
@@ -1263,18 +1120,13 @@ textarea {
   font-weight: 700;
 }
 
-.empty-state-compact {
-  padding: 1.5rem 1rem;
-}
-
 .specialty-chip-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.75rem;
 }
 
-.specialty-chip,
-.quick-link-item {
+.specialty-chip {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1289,17 +1141,10 @@ textarea {
   transition: border-color var(--transition), background-color var(--transition), color var(--transition);
 }
 
-.specialty-chip:hover,
-.quick-link-item:hover {
+.specialty-chip:hover {
   border-color: var(--primary);
   background-color: var(--primary-soft);
   color: var(--primary);
-}
-
-.quick-links-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
 }
 
 .panel-subtitle {
@@ -1308,7 +1153,6 @@ textarea {
   margin-top: 0.2rem;
 }
 
-/* ---------- Doctor Sidebar Portal Layout ---------- */
 body.doctor-layout {
   display: flex;
   min-height: 100vh;
@@ -1526,7 +1370,6 @@ body.doctor-layout {
   gap: 1.25rem;
 }
 
-/* ---------- Shared Data Tables & Availability Controls ---------- */
 .data-table-wrap {
   width: 100%;
   overflow-x: auto;
@@ -1573,15 +1416,6 @@ body.doctor-layout {
   font-size: 0.92rem;
 }
 
-.today-row {
-  background-color: var(--accent-soft) !important;
-}
-
-.today-row td:first-child {
-  color: var(--primary-hover);
-  font-weight: 700;
-}
-
 .availability-table input[type="time"] {
   width: 132px;
   padding: 0.45rem 0.6rem;
@@ -1612,7 +1446,6 @@ body.doctor-layout {
   cursor: pointer;
 }
 
-/* ---------- Profile Layout (Doctor & User Profiles) ---------- */
 .profile-layout {
   display: grid;
   grid-template-columns: 310px 1fr;
@@ -1718,7 +1551,6 @@ body.doctor-layout {
   border-top: 1px solid var(--border);
 }
 
-/* ---------- Patient Portal Components (Doctors, Booking, Appointments) ---------- */
 .btn-danger-soft {
   background-color: var(--status-danger-bg);
   color: var(--status-danger-text);
@@ -1771,23 +1603,12 @@ body.doctor-layout {
   color: var(--primary);
 }
 
-.filter-pill input:checked + label {
+.filter-pill input:checked+label {
   background-color: var(--primary);
   border-color: var(--primary);
   color: #FFFFFF;
 }
 
-/* Pure-CSS Doctors Specialty Filtering (:has) */
-.doctors-filter-section:has(#spec-cardiology:checked) .doc-catalog-card:not([data-spec="cardiology"]),
-.doctors-filter-section:has(#spec-dermatology:checked) .doc-catalog-card:not([data-spec="dermatology"]),
-.doctors-filter-section:has(#spec-pediatrics:checked) .doc-catalog-card:not([data-spec="pediatrics"]),
-.doctors-filter-section:has(#spec-neurology:checked) .doc-catalog-card:not([data-spec="neurology"]),
-.doctors-filter-section:has(#spec-orthopedics:checked) .doc-catalog-card:not([data-spec="orthopedics"]),
-.doctors-filter-section:has(#spec-dentistry:checked) .doc-catalog-card:not([data-spec="dentistry"]) {
-  display: none;
-}
-
-/* Pure-CSS Appointment Status Tabs (:has) */
 .appointments-filter-section:has(#appt-pending:checked) tbody tr:not([data-status="pending"]),
 .appointments-filter-section:has(#appt-upcoming:checked) tbody tr:not([data-status="upcoming"]),
 .appointments-filter-section:has(#appt-completed:checked) tbody tr:not([data-status="completed"]),
@@ -1858,48 +1679,6 @@ body.doctor-layout {
   margin-top: auto;
 }
 
-.badge-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.slot-preview-chips {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.65rem;
-}
-
-.slot-chip-link {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.65rem 0.75rem;
-  border-radius: var(--radius-sm);
-  font-size: 0.85rem;
-  font-weight: 600;
-  border: 1.5px solid var(--border);
-}
-
-.slot-chip-link.available {
-  background-color: var(--status-success-bg);
-  border-color: var(--status-success);
-  color: var(--status-success-text);
-  transition: transform var(--transition), box-shadow var(--transition);
-}
-
-.slot-chip-link.available:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-sm);
-}
-
-.slot-chip-link.booked {
-  background-color: var(--bg-subtle);
-  color: var(--text-muted);
-  text-decoration: line-through;
-  opacity: 0.65;
-}
-
 .reviews-stack {
   display: flex;
   flex-direction: column;
@@ -1931,65 +1710,11 @@ body.doctor-layout {
   color: var(--text-muted);
 }
 
-/* Booking Page: Slot Picker & Pure-CSS Payment Toggle */
 .booking-layout {
   display: grid;
   grid-template-columns: 1.65fr 1fr;
   gap: 1.5rem;
   align-items: start;
-}
-
-.slot-picker-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.65rem;
-}
-
-.slot-radio input {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.slot-radio label {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0.65rem 0.85rem;
-  border-radius: var(--radius-sm);
-  border: 1.5px solid var(--border);
-  background-color: var(--bg-surface);
-  font-size: 0.86rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: border-color var(--transition), background-color var(--transition), color var(--transition);
-}
-
-.slot-radio label span {
-  font-size: 0.75rem;
-  color: var(--status-success-text);
-}
-
-.slot-radio input:checked + label {
-  border-color: var(--primary);
-  background-color: var(--primary);
-  color: #FFFFFF;
-}
-
-.slot-radio input:checked + label span {
-  color: #FFFFFF;
-}
-
-.slot-radio input:disabled + label {
-  background-color: var(--bg-subtle);
-  color: var(--text-muted);
-  text-decoration: line-through;
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-.slot-radio input:disabled + label span {
-  color: var(--status-danger-text);
 }
 
 .payment-grid {
@@ -2025,7 +1750,7 @@ body.doctor-layout {
   color: var(--text-muted);
 }
 
-.payment-option input:checked + label {
+.payment-option input:checked+label {
   border-color: var(--primary);
   background-color: var(--primary-soft);
 }
@@ -2080,7 +1805,6 @@ body.doctor-layout {
   gap: 0.45rem;
 }
 
-/* Pure-CSS 5-Star Rating Widget (NFR04) */
 .star-rating {
   display: inline-flex;
   flex-direction: row-reverse;
@@ -2103,12 +1827,71 @@ body.doctor-layout {
 }
 
 .star-rating label:hover,
-.star-rating label:hover ~ label,
-.star-rating input:checked ~ label {
+.star-rating label:hover~label,
+.star-rating input:checked~label {
   color: var(--status-warning);
 }
 
-/* ---------- Responsive Breakpoints (NFR07) ---------- */
+.theme-toggle {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background-color: var(--bg-surface);
+  color: var(--text-muted);
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color var(--transition), color var(--transition), background-color var(--transition);
+}
+
+.theme-toggle:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background-color: var(--primary-soft);
+}
+
+.theme-icon-sun {
+  display: none;
+}
+
+[data-theme="dark"] .theme-icon-sun {
+  display: block;
+}
+
+[data-theme="dark"] .theme-icon-moon {
+  display: none;
+}
+
+[data-theme="dark"] .site-header,
+[data-theme="dark"] .doc-topbar {
+  background-color: rgba(17, 24, 39, 0.92);
+}
+
+[data-theme="dark"] .welcome-hero,
+[data-theme="dark"] .auth-main,
+[data-theme="dark"] .doc-welcome {
+  background: linear-gradient(135deg, #0F172A 0%, #132238 50%, #0F292D 100%);
+}
+
+[data-theme="dark"] .uiverse-wave-btn {
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+[data-theme="dark"] .uiverse-wave-btn:before {
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+[data-theme="dark"] .welcome-hero-media {
+  display: none;
+}
+
+[data-theme="dark"] .welcome-hero-grid {
+  grid-template-columns: 1fr;
+}
+
 @media (max-width: 1024px) {
   .welcome-hero-grid {
     grid-template-columns: 1fr;
@@ -2125,7 +1908,6 @@ body.doctor-layout {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .dash-grid,
   .profile-layout,
   .booking-layout {
     grid-template-columns: 1fr;
@@ -2138,11 +1920,11 @@ body.doctor-layout {
     box-shadow: var(--shadow-lg);
   }
 
-  .doc-nav-checkbox:checked ~ .doc-sidebar {
+  .doc-nav-checkbox:checked~.doc-sidebar {
     transform: translateX(0);
   }
 
-  .doc-nav-checkbox:checked ~ .doc-backdrop {
+  .doc-nav-checkbox:checked~.doc-backdrop {
     display: block;
     position: fixed;
     inset: 0;
@@ -2205,7 +1987,7 @@ body.doctor-layout {
     gap: 1rem;
   }
 
-  .nav-checkbox:checked ~ .nav-menu {
+  .nav-checkbox:checked~.nav-menu {
     display: flex;
   }
 
@@ -2225,7 +2007,6 @@ body.doctor-layout {
     right: auto;
   }
 
-  .dash-stats-grid,
   .doc-stats-4,
   .doc-stats-3 {
     grid-template-columns: 1fr;
@@ -2255,10 +2036,9 @@ body.doctor-layout {
 }
 
 @media (max-width: 600px) {
+
   .form-row,
   .doctors-catalog-grid,
-  .slot-preview-chips,
-  .slot-picker-grid,
   .payment-grid {
     grid-template-columns: 1fr;
   }

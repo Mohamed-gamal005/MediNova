@@ -1,91 +1,34 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Log In | MediNova</title>
-  <meta name="description" content="Log in to your MediNova account as a Patient or Doctor.">
   <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-  <!-- Simple Auth Header -->
   <header class="site-header">
     <div class="container navbar">
-      <a href="index.html" class="brand" aria-label="MediNova Home">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-            stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 5v14M5 12h14" />
-          </svg>
-        </span>
-        <span>MediNova</span>
-      </a>
+      <a href="index.html" class="brand"><span class="brand-mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14" /></svg></span><span>MediNova</span></a>
+      <button type="button" class="theme-toggle" title="Toggle theme"><svg class="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg><svg class="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5" /><line x1="12" y1="1" x2="12" y2="3" /><line x1="12" y1="21" x2="12" y2="23" /><line x1="4.22" y1="4.22" x2="5.64" y2="5.64" /><line x1="18.36" y1="18.36" x2="19.78" y2="19.78" /><line x1="1" y1="12" x2="3" y2="12" /><line x1="21" y1="12" x2="23" y2="12" /><line x1="4.22" y1="19.78" x2="5.64" y2="18.36" /><line x1="18.36" y1="5.64" x2="19.78" y2="4.22" /></svg></button>
     </div>
   </header>
-
-  <!-- Centered Login Card -->
   <main class="auth-main">
-    <section class="auth-card" aria-labelledby="login-title">
+    <section class="auth-card">
       <div class="auth-card-header">
         <h1 id="login-title">Log in to MediNova</h1>
-        <p>Choose your role and enter your account details.</p>
+        <p>Enter your name or email and password to access your account.</p>
       </div>
-
       <form id="login-form" class="auth-form" novalidate>
-        <div class="form-group">
-          <span class="form-label">Select Role</span>
-          <div class="role-selector" role="radiogroup" aria-label="Account Role">
-            <div class="role-option">
-              <input type="radio" id="role-patient" name="role" value="patient" checked>
-              <label for="role-patient">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-                  <circle cx="12" cy="7" r="4" />
-                </svg>
-                Patient
-              </label>
-            </div>
-
-            <div class="role-option">
-              <input type="radio" id="role-doctor" name="role" value="doctor">
-              <label for="role-doctor">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3" />
-                  <path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4" />
-                  <circle cx="20" cy="10" r="2" />
-                </svg>
-                Doctor
-              </label>
-            </div>
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label for="login-email" class="form-label">Email or Username</label>
-          <input type="text" id="login-email" name="username" class="form-control" placeholder="Enter email or username" required
-            autocomplete="username">
-        </div>
-
-        <div class="form-group">
-          <label for="login-password" class="form-label">Password</label>
-          <input type="password" id="login-password" name="password" class="form-control"
-            placeholder="Enter your password" required autocomplete="current-password">
-        </div>
-
+        <div class="form-group"><label for="login-email" class="form-label">Name or Email</label><input type="text" id="login-email" name="username" class="form-control" placeholder="Enter your name or email" required autocomplete="username"></div>
+        <div class="form-group"><label for="login-password" class="form-label">Password</label><input type="password" id="login-password" name="password" class="form-control" placeholder="Enter your password" required autocomplete="current-password"></div>
         <button type="submit" class="btn btn-primary btn-lg btn-block">Log In</button>
       </form>
-
       <div class="auth-footer">
         New patient? <a href="R.register.html" class="auth-link">Create an account</a>
       </div>
     </section>
   </main>
-
   <script src="main.js"></script>
 </body>
-
 </html>

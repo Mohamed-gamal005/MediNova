@@ -1,127 +1,44 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Doctors | MediNova Admin</title>
-  <meta name="description" content="Add, view, update, and deactivate clinic doctor accounts on MediNova.">
   <link rel="stylesheet" href="style.css">
 </head>
-
 <body class="doctor-layout">
-  <input type="checkbox" id="doc-nav-toggle" class="doc-nav-checkbox" aria-label="Toggle sidebar menu">
-  <label for="doc-nav-toggle" class="doc-backdrop" aria-hidden="true"></label>
-
-  <!-- Admin Sidebar -->
-  <aside class="doc-sidebar" aria-label="Admin Navigation">
-    <a href="A.admin-dashboard.html" class="brand doc-sidebar-brand">
-      <span class="brand-mark" aria-hidden="true">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-          stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 5v14M5 12h14" />
-        </svg>
-      </span>
-      <span>MediNova</span>
-    </a>
-
+  <input type="checkbox" id="doc-nav-toggle" class="doc-nav-checkbox">
+  <label for="doc-nav-toggle" class="doc-backdrop"></label>
+  <aside class="doc-sidebar">
+    <a href="A.admin-dashboard.html" class="brand doc-sidebar-brand"><span class="brand-mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14" /></svg></span><span>MediNova</span></a>
     <nav class="doc-nav">
-      <a href="A.admin-dashboard.html" class="doc-nav-link">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-          <polyline points="9 22 9 12 15 12 15 22" />
-        </svg>
-        <span>Dashboard</span>
-      </a>
-      <a href="A.doctors.html" class="doc-nav-link active">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3" />
-          <path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4" />
-          <circle cx="20" cy="10" r="2" />
-        </svg>
-        <span>Doctors</span>
-      </a>
-      <a href="A.specialties.html" class="doc-nav-link">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="3" y="3" width="7" height="7" />
-          <rect x="14" y="3" width="7" height="7" />
-          <rect x="14" y="14" width="7" height="7" />
-          <rect x="3" y="14" width="7" height="7" />
-        </svg>
-        <span>Specialties</span>
-      </a>
-      <a href="A.appointments.html" class="doc-nav-link">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-          <line x1="16" y1="2" x2="16" y2="6" />
-          <line x1="8" y1="2" x2="8" y2="6" />
-          <line x1="3" y1="10" x2="21" y2="10" />
-        </svg>
-        <span>Appointments</span>
-      </a>
-      <a href="A.patients.html" class="doc-nav-link">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-          <circle cx="9" cy="7" r="4" />
-          <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-          <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-        </svg>
-        <span>Patients</span>
-      </a>
+      <a href="A.admin-dashboard.html" class="doc-nav-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><polyline points="9 22 9 12 15 12 15 22" /></svg><span>Dashboard</span></a>
+      <a href="A.doctors.html" class="doc-nav-link active"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3" /><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4" /><circle cx="20" cy="10" r="2" /></svg><span>Doctors</span></a>
+      <a href="A.specialties.html" class="doc-nav-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" /><rect x="14" y="3" width="7" height="7" /><rect x="14" y="14" width="7" height="7" /><rect x="3" y="14" width="7" height="7" /></svg><span>Specialties</span></a>
+      <a href="A.appointments.html" class="doc-nav-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2" /><line x1="16" y1="2" x2="16" y2="6" /><line x1="8" y1="2" x2="8" y2="6" /><line x1="3" y1="10" x2="21" y2="10" /></svg><span>Appointments</span></a>
+      <a href="A.patients.html" class="doc-nav-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg><span>Patients</span></a>
     </nav>
-
     <div class="doc-sidebar-bottom">
-      <a href="R.login.html" class="doc-logout-link">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
-          <polyline points="16 17 21 12 16 7" />
-          <line x1="21" y1="12" x2="9" y2="12" />
-        </svg>
-        <span>Log Out</span>
-      </a>
+      <a href="R.login.html" class="doc-logout-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><polyline points="16 17 21 12 16 7" /><line x1="21" y1="12" x2="9" y2="12" /></svg><span>Log Out</span></a>
     </div>
   </aside>
-
-  <!-- Main Workspace -->
   <div class="doc-main">
     <header class="doc-topbar">
       <div class="doc-topbar-left">
-        <label for="doc-nav-toggle" class="doc-hamburger" aria-label="Open Menu">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round">
-            <path d="M3 6h18M3 12h18M3 18h18" />
-          </svg>
-        </label>
+        <label for="doc-nav-toggle" class="doc-hamburger"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18" /></svg></label>
         <h2>Doctors</h2>
       </div>
-
       <div class="doc-topbar-right">
+        <button type="button" class="theme-toggle" title="Toggle theme"><svg class="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg><svg class="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5" /><line x1="12" y1="1" x2="12" y2="3" /><line x1="12" y1="21" x2="12" y2="23" /><line x1="4.22" y1="4.22" x2="5.64" y2="5.64" /><line x1="18.36" y1="18.36" x2="19.78" y2="19.78" /><line x1="1" y1="12" x2="3" y2="12" /><line x1="21" y1="12" x2="23" y2="12" /><line x1="4.22" y1="19.78" x2="5.64" y2="18.36" /><line x1="18.36" y1="5.64" x2="19.78" y2="4.22" /></svg></button>
         <details class="notif-dropdown">
-          <summary class="notif-trigger" aria-label="Notifications">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
-              <path d="M13.73 21a2 2 0 0 1-3.46 0" />
-            </svg>
-          </summary>
-          <div class="notif-panel" role="region" aria-label="Notifications">
+          <summary class="notif-trigger"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" /><path d="M13.73 21a2 2 0 0 1-3.46 0" /></svg></summary>
+          <div class="notif-panel">
             <div class="notif-panel-header">System Alerts</div>
             <p class="notif-panel-empty">No new alerts yet. System notifications and pending actions will appear here.</p>
           </div>
         </details>
-
         <a href="A.admin-dashboard.html" class="doc-user-chip">
-          <div class="doc-avatar" aria-hidden="true">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-            </svg>
-          </div>
+          <div class="doc-avatar"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg></div>
           <div class="doc-user-meta">
             <strong>Administrator</strong>
             <span>Admin Console</span>
@@ -129,7 +46,6 @@
         </a>
       </div>
     </header>
-
     <main class="doc-content">
       <section class="doc-welcome">
         <div>
@@ -138,329 +54,80 @@
         </div>
         <a href="#modal-add-doctor" class="btn btn-primary btn-sm">+ Add Doctor</a>
       </section>
-
-      <section class="doc-stats-3" aria-label="Doctor account counts">
-        <article class="card stat-card">
-          <div class="stat-card-icon stat-icon-teal" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-              <circle cx="9" cy="7" r="4" />
-            </svg>
-          </div>
-          <div>
-            <div class="stat-card-value">0</div>
-            <div class="stat-card-label">Total Doctors</div>
-          </div>
-        </article>
-
-        <article class="card stat-card">
-          <div class="stat-card-icon stat-icon-success" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polyline points="20 6 9 17 4 12" />
-            </svg>
-          </div>
-          <div>
-            <div class="stat-card-value">0</div>
-            <div class="stat-card-label">Active Accounts</div>
-          </div>
-        </article>
-
-        <article class="card stat-card">
-          <div class="stat-card-icon stat-icon-muted" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="12" cy="12" r="10" />
-              <line x1="15" y1="9" x2="9" y2="15" />
-              <line x1="9" y1="9" x2="15" y2="15" />
-            </svg>
-          </div>
-          <div>
-            <div class="stat-card-value">0</div>
-            <div class="stat-card-label">Deactivated</div>
-          </div>
-        </article>
+      <section class="doc-stats-3">
+        <article class="card stat-card"><div class="stat-card-icon stat-icon-teal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /></svg></div><div><div class="stat-card-value">0</div><div class="stat-card-label">Total Doctors</div></div></article>
+        <article class="card stat-card"><div class="stat-card-icon stat-icon-success"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12" /></svg></div><div><div class="stat-card-value">0</div><div class="stat-card-label">Active Accounts</div></div></article>
+        <article class="card stat-card"><div class="stat-card-icon stat-icon-muted"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10" /><line x1="15" y1="9" x2="9" y2="15" /><line x1="9" y1="9" x2="15" y2="15" /></svg></div><div><div class="stat-card-value">0</div><div class="stat-card-label">Deactivated</div></div></article>
       </section>
-
-      <!-- Doctors Management Table (FR16) -->
-      <section class="card" aria-labelledby="doctors-table-heading">
+      <section class="card">
         <div class="panel-header">
           <div>
             <h2 id="doctors-table-heading">Doctor Accounts</h2>
             <p class="panel-subtitle">All registered specialists and their account status.</p>
           </div>
         </div>
-
         <div class="data-table-wrap">
           <table class="data-table">
-            <thead>
-              <tr>
-                <th>Doctor</th>
-                <th>Specialty</th>
-                <th>Consultation Fee</th>
-                <th>Status</th>
-                <th>Actions</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td colspan="5" class="table-empty-cell">
-                  No doctor accounts added yet. Click "+ Add Doctor" to register a doctor.
-                </td>
-              </tr>
-            </tbody>
+            <thead><tr><th>Doctor</th><th>Specialty</th><th>Consultation Fee</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody><tr><td colspan="5" class="table-empty-cell"> No doctor accounts added yet. Click "+ Add Doctor" to register a doctor. </td></tr></tbody>
           </table>
         </div>
       </section>
     </main>
   </div>
-
-  <!-- Add Doctor Modal -->
-  <div id="modal-add-doctor" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="add-doc-title">
+  <div id="modal-add-doctor" class="modal-backdrop">
     <div class="modal-dialog">
       <div class="panel-header">
         <h2 id="add-doc-title">Add New Doctor</h2>
-        <a href="#" class="btn btn-ghost btn-sm" aria-label="Close">&times;</a>
+        <a href="#" class="btn btn-ghost btn-sm">&times;</a>
       </div>
       <form action="#modal-doctor-saved" class="auth-form">
         <div class="form-row">
-          <div class="form-group">
-            <label for="add-doc-name" class="form-label">Doctor Full Name</label>
-            <input type="text" id="add-doc-name" class="form-control" placeholder="Enter doctor name" required>
-          </div>
-          <div class="form-group">
-            <label for="add-doc-email" class="form-label">Email Address</label>
-            <input type="text" id="add-doc-email" class="form-control" placeholder="name@example.com" required>
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label for="add-doc-phone" class="form-label">Phone Number</label>
-            <input type="text" id="add-doc-phone" class="form-control" placeholder="Enter phone number">
-          </div>
-          <div class="form-group">
-            <label for="add-doc-pwd" class="form-label">Initial Password</label>
-            <input type="password" id="add-doc-pwd" class="form-control" placeholder="Temporary password" required>
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label for="add-doc-dob" class="form-label">Date of Birth</label>
-            <input type="date" id="add-doc-dob" class="form-control">
-          </div>
-          <div class="form-group">
-            <label for="add-doc-gender" class="form-label">Gender</label>
-            <select id="add-doc-gender" class="form-control">
-              <option value="" selected>Select gender</option>
-              <option value="Male">Male</option>
-              <option value="Female">Female</option>
-            </select>
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label for="add-doc-spec" class="form-label">Medical Specialty</label>
-            <select id="add-doc-spec" class="form-control" required>
-              <option value="" selected disabled>Select specialty</option>
-              <option value="Cardiology">Cardiology</option>
-              <option value="Dermatology">Dermatology</option>
-              <option value="Pediatrics">Pediatrics</option>
-              <option value="Neurology">Neurology</option>
-              <option value="Orthopedics">Orthopedics</option>
-              <option value="Dentistry">Dentistry</option>
-              <option value="Ophthalmology">Ophthalmology</option>
-              <option value="General Medicine">General Medicine</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="add-doc-exp" class="form-label">Years of Experience</label>
-            <input type="number" id="add-doc-exp" class="form-control" placeholder="e.g. 5">
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label for="add-doc-license" class="form-label">Qualifications / License ID</label>
-            <input type="text" id="add-doc-license" class="form-control" placeholder="e.g. MD, License ID">
-          </div>
-          <div class="form-group">
-            <label for="add-doc-fee" class="form-label">Consultation Fee</label>
-            <input type="number" id="add-doc-fee" class="form-control" placeholder="Enter fee">
-          </div>
-        </div>
-        <div class="form-group">
-          <label for="add-doc-bio" class="form-label">Professional Biography</label>
-          <textarea id="add-doc-bio" class="form-control" rows="2" placeholder="Write a short professional biography..."></textarea>
-        </div>
-        <div class="modal-actions">
-          <a href="#" class="btn btn-outline">Cancel</a>
-          <button type="submit" class="btn btn-primary">Save Doctor</button>
-        </div>
+          <div class="form-group"><label for="add-doc-name" class="form-label">Doctor Full Name</label><input type="text" id="add-doc-name" class="form-control" placeholder="Enter doctor name" required></div><div class="form-group"><label for="add-doc-email" class="form-label">Email Address</label><input type="text" id="add-doc-email" class="form-control" placeholder="name@example.com" required></div></div><div class="form-row"><div class="form-group"><label for="add-doc-phone" class="form-label">Phone Number</label><input type="text" id="add-doc-phone" class="form-control" placeholder="Enter phone number"></div><div class="form-group"><label for="add-doc-pwd" class="form-label">Initial Password</label><input type="password" id="add-doc-pwd" class="form-control" placeholder="Temporary password" required></div></div><div class="form-row"><div class="form-group"><label for="add-doc-dob" class="form-label">Date of Birth</label><input type="date" id="add-doc-dob" class="form-control"></div><div class="form-group"><label for="add-doc-gender" class="form-label">Gender</label><select id="add-doc-gender" class="form-control"><option value="" selected>Select gender</option><option value="Male">Male</option><option value="Female">Female</option></select></div></div><div class="form-row"><div class="form-group"><label for="add-doc-spec" class="form-label">Medical Specialty</label><select id="add-doc-spec" class="form-control" required><option value="" selected disabled>Select specialty (add in Specialties first)</option></select></div><div class="form-group"><label for="add-doc-exp" class="form-label">Years of Experience</label><input type="number" id="add-doc-exp" class="form-control" placeholder="e.g. 5"></div></div><div class="form-row"><div class="form-group"><label for="add-doc-license" class="form-label">Qualifications / License ID</label><input type="text" id="add-doc-license" class="form-control" placeholder="e.g. MD, License ID"></div><div class="form-group"><label for="add-doc-fee" class="form-label">Consultation Fee</label><input type="number" id="add-doc-fee" class="form-control" placeholder="Enter fee"></div></div><div class="form-group"><label for="add-doc-bio" class="form-label">Professional Biography</label><textarea id="add-doc-bio" class="form-control" rows="2" placeholder="Write a short professional biography..."></textarea></div><div class="modal-actions"><a href="#" class="btn btn-outline">Cancel</a><button type="submit" class="btn btn-primary">Save Doctor</button></div></form></div></div><div id="modal-view-doctor" class="modal-backdrop"><div class="modal-dialog"><div class="panel-header"><h2 id="view-doc-title">Doctor Account Details</h2><a href="#" class="btn btn-ghost btn-sm">&times;</a></div><div class="profile-details"><div class="detail-item"><div><span>Full Name</span><p>&mdash;</p></div></div><div class="detail-item"><div><span>Email Address</span><p>&mdash;</p></div></div><div class="detail-item"><div><span>Phone Number</span><p>&mdash;</p></div></div><div class="detail-item"><div><span>Date of Birth &amp; Gender</span><p>&mdash;</p></div></div><div class="detail-item"><div><span>Specialty</span><p>&mdash;</p></div></div><div class="detail-item"><div><span>Experience</span><p>&mdash;</p></div></div><div class="detail-item"><div><span>Qualifications / License ID</span><p>&mdash;</p></div></div><div class="detail-item"><div><span>Consultation Fee</span><p>&mdash;</p></div></div><div class="detail-item"><div><span>Biography</span><p>&mdash;</p></div></div><div class="detail-item"><div><span>Account Status</span><p>&mdash;</p></div></div></div><div class="modal-actions"><a href="#modal-edit-doctor" class="btn btn-outline">Edit Details</a><a href="#" class="btn btn-primary">Close</a></div></div></div><div id="modal-edit-doctor" class="modal-backdrop"><div class="modal-dialog"><div class="panel-header"><h2 id="edit-doc-title">Update Doctor Account</h2><a href="#" class="btn btn-ghost btn-sm">&times;</a></div><form action="#modal-doctor-saved" class="auth-form"><div class="form-row"><div class="form-group"><label for="upd-doc-name" class="form-label">Doctor Full Name</label><input type="text" id="upd-doc-name" class="form-control" placeholder="Enter doctor name" required></div><div class="form-group"><label for="upd-doc-email" class="form-label">Email Address</label><input type="text" id="upd-doc-email" class="form-control" placeholder="name@example.com" required></div></div><div class="form-row"><div class="form-group"><label for="upd-doc-phone" class="form-label">Phone Number</label><input type="text" id="upd-doc-phone" class="form-control" placeholder="Enter phone number"></div><div class="form-group"><label for="upd-doc-pwd" class="form-label">Password</label><input type="text" id="upd-doc-pwd" class="form-control" placeholder="Enter password" required></div></div><div class="form-row"><div class="form-group"><label for="upd-doc-dob" class="form-label">Date of Birth</label><input type="date" id="upd-doc-dob" class="form-control"></div><div class="form-group"><label for="upd-doc-gender" class="form-label">Gender</label><select id="upd-doc-gender" class="form-control"><option value="">Select gender</option><option value="Male">Male</option><option value="Female">Female</option></select></div></div><div class="form-row"><div class="form-group"><label for="upd-doc-spec" class="form-label">Specialty</label><select id="upd-doc-spec" class="form-control" required><option value="" selected disabled>Select specialty</option></select></div><div class="form-group"><label for="upd-doc-exp" class="form-label">Years of Experience</label><input type="number" id="upd-doc-exp" class="form-control" placeholder="Enter experience"></div></div><div class="form-row"><div class="form-group"><label for="upd-doc-license" class="form-label">Qualifications / License ID</label><input type="text" id="upd-doc-license" class="form-control" placeholder="e.g. MD, License ID"></div><div class="form-group"><label for="upd-doc-fee" class="form-label">Consultation Fee</label><input type="number" id="upd-doc-fee" class="form-control" placeholder="Enter fee"></div></div><div class="form-group"><label for="upd-doc-status" class="form-label">Account Status</label><select id="upd-doc-status" class="form-control"><option value="Active">Active</option><option value="Deactivated">Deactivated</option></select></div><div class="form-group"><label for="upd-doc-bio" class="form-label">Professional Biography</label><textarea id="upd-doc-bio" class="form-control" rows="2" placeholder="Write a short professional biography..."></textarea></div>
+        <div class="modal-actions"><a href="#" class="btn btn-outline">Cancel</a><button type="submit" class="btn btn-primary">Update Doctor</button></div>
       </form>
     </div>
   </div>
-
-  <!-- View Doctor Modal -->
-  <div id="modal-view-doctor" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="view-doc-title">
-    <div class="modal-dialog">
-      <div class="panel-header">
-        <h2 id="view-doc-title">Doctor Account Details</h2>
-        <a href="#" class="btn btn-ghost btn-sm" aria-label="Close">&times;</a>
-      </div>
-      <div class="profile-details">
-        <div class="detail-item"><div><span>Full Name</span><p>&mdash;</p></div></div>
-        <div class="detail-item"><div><span>Email Address</span><p>&mdash;</p></div></div>
-        <div class="detail-item"><div><span>Phone Number</span><p>&mdash;</p></div></div>
-        <div class="detail-item"><div><span>Date of Birth &amp; Gender</span><p>&mdash;</p></div></div>
-        <div class="detail-item"><div><span>Specialty</span><p>&mdash;</p></div></div>
-        <div class="detail-item"><div><span>Experience</span><p>&mdash;</p></div></div>
-        <div class="detail-item"><div><span>Qualifications / License ID</span><p>&mdash;</p></div></div>
-        <div class="detail-item"><div><span>Consultation Fee</span><p>&mdash;</p></div></div>
-        <div class="detail-item"><div><span>Biography</span><p>&mdash;</p></div></div>
-        <div class="detail-item"><div><span>Account Status</span><p>&mdash;</p></div></div>
-      </div>
-      <div class="modal-actions">
-        <a href="#modal-edit-doctor" class="btn btn-outline">Edit Details</a>
-        <a href="#" class="btn btn-primary">Close</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- Update Doctor Modal -->
-  <div id="modal-edit-doctor" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="edit-doc-title">
-    <div class="modal-dialog">
-      <div class="panel-header">
-        <h2 id="edit-doc-title">Update Doctor Account</h2>
-        <a href="#" class="btn btn-ghost btn-sm" aria-label="Close">&times;</a>
-      </div>
-      <form action="#modal-doctor-saved" class="auth-form">
-        <div class="form-row">
-          <div class="form-group">
-            <label for="upd-doc-name" class="form-label">Doctor Full Name</label>
-            <input type="text" id="upd-doc-name" class="form-control" placeholder="Enter doctor name" required>
-          </div>
-          <div class="form-group">
-            <label for="upd-doc-email" class="form-label">Email Address</label>
-            <input type="text" id="upd-doc-email" class="form-control" placeholder="name@example.com" required>
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label for="upd-doc-phone" class="form-label">Phone Number</label>
-            <input type="text" id="upd-doc-phone" class="form-control" placeholder="Enter phone number">
-          </div>
-          <div class="form-group">
-            <label for="upd-doc-pwd" class="form-label">Password</label>
-            <input type="text" id="upd-doc-pwd" class="form-control" placeholder="Enter password" required>
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label for="upd-doc-dob" class="form-label">Date of Birth</label>
-            <input type="date" id="upd-doc-dob" class="form-control">
-          </div>
-          <div class="form-group">
-            <label for="upd-doc-gender" class="form-label">Gender</label>
-            <select id="upd-doc-gender" class="form-control">
-              <option value="">Select gender</option>
-              <option value="Male">Male</option>
-              <option value="Female">Female</option>
-            </select>
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label for="upd-doc-spec" class="form-label">Specialty</label>
-            <select id="upd-doc-spec" class="form-control" required>
-              <option value="" selected disabled>Select specialty</option>
-              <option value="Cardiology">Cardiology</option>
-              <option value="Dermatology">Dermatology</option>
-              <option value="Pediatrics">Pediatrics</option>
-              <option value="Neurology">Neurology</option>
-              <option value="Orthopedics">Orthopedics</option>
-              <option value="Dentistry">Dentistry</option>
-              <option value="Ophthalmology">Ophthalmology</option>
-              <option value="General Medicine">General Medicine</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="upd-doc-exp" class="form-label">Years of Experience</label>
-            <input type="number" id="upd-doc-exp" class="form-control" placeholder="Enter experience">
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label for="upd-doc-license" class="form-label">Qualifications / License ID</label>
-            <input type="text" id="upd-doc-license" class="form-control" placeholder="e.g. MD, License ID">
-          </div>
-          <div class="form-group">
-            <label for="upd-doc-fee" class="form-label">Consultation Fee</label>
-            <input type="number" id="upd-doc-fee" class="form-control" placeholder="Enter fee">
-          </div>
-        </div>
-        <div class="form-group">
-          <label for="upd-doc-status" class="form-label">Account Status</label>
-          <select id="upd-doc-status" class="form-control">
-            <option value="Active">Active</option>
-            <option value="Deactivated">Deactivated</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label for="upd-doc-bio" class="form-label">Professional Biography</label>
-          <textarea id="upd-doc-bio" class="form-control" rows="2" placeholder="Write a short professional biography..."></textarea>
-        </div>
-        <div class="modal-actions">
-          <a href="#" class="btn btn-outline">Cancel</a>
-          <button type="submit" class="btn btn-primary">Update Doctor</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- Deactivate Doctor Modal -->
-  <div id="modal-deactivate-doctor" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="deact-doc-title">
+  <div id="modal-deactivate-doctor" class="modal-backdrop">
     <div class="modal-dialog modal-center">
-      <div class="modal-icon-danger" aria-hidden="true">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-          <circle cx="12" cy="12" r="10" />
-          <line x1="15" y1="9" x2="9" y2="15" />
-          <line x1="9" y1="9" x2="15" y2="15" />
-        </svg>
-      </div>
+      <div class="modal-icon-danger"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10" /><line x1="15" y1="9" x2="9" y2="15" /><line x1="9" y1="9" x2="15" y2="15" /></svg></div>
       <h2 id="deact-doc-title">Deactivate Doctor Account?</h2>
       <p>Deactivating this doctor account will prevent new appointments from being booked with them.</p>
-      <div class="modal-actions">
-        <a href="#" class="btn btn-outline">Cancel</a>
-        <a href="#modal-doctor-deactivated" class="btn btn-danger-solid">Confirm Deactivate</a>
-      </div>
+      <div class="modal-actions"><a href="#" class="btn btn-outline">Cancel</a><a href="#modal-doctor-deactivated" class="btn btn-danger-solid">Confirm Deactivate</a></div>
     </div>
   </div>
-
-  <!-- Confirmations (NFR05) -->
-  <div id="modal-doctor-saved" class="modal-backdrop" role="dialog" aria-modal="true">
+  <div id="modal-delete-doctor" class="modal-backdrop">
     <div class="modal-dialog modal-center">
-      <div class="modal-icon-success" aria-hidden="true">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-          <polyline points="20 6 9 17 4 12" />
-        </svg>
-      </div>
+      <div class="modal-icon-danger"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="3 6 5 6 21 6" /><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg></div>
+      <h2 id="del-doc-title">Delete Doctor Account?</h2>
+      <p>This will permanently delete the doctor account and remove its associated records.</p>
+      <div class="modal-actions"><a href="#" class="btn btn-outline">Cancel</a><a href="#modal-doctor-deleted" class="btn btn-danger-solid">Confirm Delete</a></div>
+    </div>
+  </div>
+  <div id="modal-doctor-saved" class="modal-backdrop">
+    <div class="modal-dialog modal-center">
+      <div class="modal-icon-success"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12" /></svg></div>
       <h2>Doctor Record Saved</h2>
       <p>The doctor account details have been saved successfully.</p>
       <div class="modal-actions"><a href="#" class="btn btn-primary">Done</a></div>
     </div>
   </div>
-
-  <div id="modal-doctor-deactivated" class="modal-backdrop" role="dialog" aria-modal="true">
+  <div id="modal-doctor-deactivated" class="modal-backdrop">
     <div class="modal-dialog modal-center">
-      <div class="modal-icon-success" aria-hidden="true">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-          <polyline points="20 6 9 17 4 12" />
-        </svg>
-      </div>
+      <div class="modal-icon-success"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12" /></svg></div>
       <h2>Account Deactivated</h2>
       <p>The selected doctor account has been marked as deactivated.</p>
       <div class="modal-actions"><a href="#" class="btn btn-primary">Done</a></div>
     </div>
   </div>
-
+  <div id="modal-doctor-deleted" class="modal-backdrop">
+    <div class="modal-dialog modal-center">
+      <div class="modal-icon-success"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12" /></svg></div>
+      <h2>Doctor Account Deleted</h2>
+      <p>The selected doctor account has been permanently deleted.</p>
+      <div class="modal-actions"><a href="#" class="btn btn-primary">Done</a></div>
+    </div>
+  </div>
   <script src="main.js"></script>
 </body>
-
 </html>

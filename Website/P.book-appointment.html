@@ -1,126 +1,44 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Book Appointment | MediNova</title>
-  <meta name="description" content="Select a doctor, choose an available time slot, pick Cash or Card payment, and confirm your booking on MediNova.">
   <link rel="stylesheet" href="style.css">
 </head>
-
 <body class="doctor-layout">
-  <input type="checkbox" id="doc-nav-toggle" class="doc-nav-checkbox" aria-label="Toggle sidebar menu">
-  <label for="doc-nav-toggle" class="doc-backdrop" aria-hidden="true"></label>
-
-  <!-- Patient Sidebar -->
-  <aside class="doc-sidebar" aria-label="Patient Navigation">
-    <a href="P.patient-dashboard.html" class="brand doc-sidebar-brand">
-      <span class="brand-mark" aria-hidden="true">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-          stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 5v14M5 12h14" />
-        </svg>
-      </span>
-      <span>MediNova</span>
-    </a>
-
+  <input type="checkbox" id="doc-nav-toggle" class="doc-nav-checkbox">
+  <label for="doc-nav-toggle" class="doc-backdrop"></label>
+  <aside class="doc-sidebar">
+    <a href="P.patient-dashboard.html" class="brand doc-sidebar-brand"><span class="brand-mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14" /></svg></span><span>MediNova</span></a>
     <nav class="doc-nav">
-      <a href="P.patient-dashboard.html" class="doc-nav-link">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-          <polyline points="9 22 9 12 15 12 15 22" />
-        </svg>
-        <span>Dashboard</span>
-      </a>
-      <a href="P.profile.html" class="doc-nav-link">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-          <circle cx="12" cy="7" r="4" />
-        </svg>
-        <span>My Profile</span>
-      </a>
-      <a href="P.doctors.html" class="doc-nav-link">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-          <circle cx="9" cy="7" r="4" />
-          <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-          <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-        </svg>
-        <span>Doctors</span>
-      </a>
-      <a href="P.book-appointment.html" class="doc-nav-link active">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-          <line x1="16" y1="2" x2="16" y2="6" />
-          <line x1="8" y1="2" x2="8" y2="6" />
-          <line x1="3" y1="10" x2="21" y2="10" />
-        </svg>
-        <span>Book Appointment</span>
-      </a>
-      <a href="P.my-appointments.html" class="doc-nav-link">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
-          <polyline points="22 4 12 14.01 9 11.01" />
-        </svg>
-        <span>My Appointments</span>
-      </a>
+      <a href="P.patient-dashboard.html" class="doc-nav-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><polyline points="9 22 9 12 15 12 15 22" /></svg><span>Dashboard</span></a>
+      <a href="P.profile.html" class="doc-nav-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg><span>My Profile</span></a>
+      <a href="P.doctors.html" class="doc-nav-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg><span>Doctors</span></a>
+      <a href="P.book-appointment.html" class="doc-nav-link active"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2" /><line x1="16" y1="2" x2="16" y2="6" /><line x1="8" y1="2" x2="8" y2="6" /><line x1="3" y1="10" x2="21" y2="10" /></svg><span>Book Appointment</span></a>
+      <a href="P.my-appointments.html" class="doc-nav-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" /></svg><span>My Appointments</span></a>
     </nav>
-
     <div class="doc-sidebar-bottom">
-      <a href="R.login.html" class="doc-logout-link">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
-          <polyline points="16 17 21 12 16 7" />
-          <line x1="21" y1="12" x2="9" y2="12" />
-        </svg>
-        <span>Log Out</span>
-      </a>
+      <a href="R.login.html" class="doc-logout-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><polyline points="16 17 21 12 16 7" /><line x1="21" y1="12" x2="9" y2="12" /></svg><span>Log Out</span></a>
     </div>
   </aside>
-
-  <!-- Main Workspace -->
   <div class="doc-main">
     <header class="doc-topbar">
       <div class="doc-topbar-left">
-        <label for="doc-nav-toggle" class="doc-hamburger" aria-label="Open Menu">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round">
-            <path d="M3 6h18M3 12h18M3 18h18" />
-          </svg>
-        </label>
+        <label for="doc-nav-toggle" class="doc-hamburger"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18" /></svg></label>
         <h2>Book Appointment</h2>
       </div>
-
       <div class="doc-topbar-right">
+        <button type="button" class="theme-toggle" title="Toggle theme"><svg class="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg><svg class="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5" /><line x1="12" y1="1" x2="12" y2="3" /><line x1="12" y1="21" x2="12" y2="23" /><line x1="4.22" y1="4.22" x2="5.64" y2="5.64" /><line x1="18.36" y1="18.36" x2="19.78" y2="19.78" /><line x1="1" y1="12" x2="3" y2="12" /><line x1="21" y1="12" x2="23" y2="12" /><line x1="4.22" y1="19.78" x2="5.64" y2="18.36" /><line x1="18.36" y1="5.64" x2="19.78" y2="4.22" /></svg></button>
         <details class="notif-dropdown">
-          <summary class="notif-trigger" aria-label="Notifications">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
-              <path d="M13.73 21a2 2 0 0 1-3.46 0" />
-            </svg>
-          </summary>
-          <div class="notif-panel" role="region" aria-label="Notifications">
+          <summary class="notif-trigger"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" /><path d="M13.73 21a2 2 0 0 1-3.46 0" /></svg></summary>
+          <div class="notif-panel">
             <div class="notif-panel-header">Notifications</div>
             <p class="notif-panel-empty">No new notifications yet. Appointment confirmations and updates will appear here.</p>
           </div>
         </details>
-
         <a href="P.profile.html" class="doc-user-chip">
-          <div class="doc-avatar" aria-hidden="true">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round">
-              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-              <circle cx="12" cy="7" r="4" />
-            </svg>
-          </div>
+          <div class="doc-avatar"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg></div>
           <div class="doc-user-meta">
             <strong>Patient</strong>
             <span>Patient Portal</span>
@@ -128,7 +46,6 @@
         </a>
       </div>
     </header>
-
     <main class="doc-content">
       <section class="doc-welcome">
         <div>
@@ -136,10 +53,8 @@
           <p>Choose your specialist, pick a conflict-free time slot, and select your payment method.</p>
         </div>
       </section>
-
       <div class="booking-layout">
-        <!-- Booking Form Card -->
-        <section class="card" aria-labelledby="booking-form-heading">
+        <section class="card">
           <div class="panel-header">
             <div>
               <h2 id="booking-form-heading">Appointment Details</h2>
@@ -147,120 +62,38 @@
             </div>
             <a href="P.doctors.html" class="auth-link">Change Doctor &rarr;</a>
           </div>
-
           <form id="booking-form" action="#booking-confirmed" class="auth-form">
             <div class="form-row">
-              <div class="form-group">
-                <label for="book-doc-name" class="form-label">Doctor Name</label>
-                <input type="text" id="book-doc-name" class="form-control" readonly placeholder="Select a doctor from Doctors page">
-              </div>
-
-              <div class="form-group">
-                <label for="book-doc-spec" class="form-label">Medical Specialty</label>
-                <input type="text" id="book-doc-spec" class="form-control" readonly placeholder="—">
-              </div>
-            </div>
-
-            <div class="form-row">
-              <div class="form-group">
-                <label for="book-doc-fee" class="form-label">Consultation Fee</label>
-                <input type="text" id="book-doc-fee" class="form-control" readonly placeholder="—">
-              </div>
-
-              <div class="form-group">
-                <label for="book-date" class="form-label">Appointment Day / Date</label>
-                <select id="book-date" class="form-control" required>
-                  <option value="">No available days</option>
-                </select>
-              </div>
-            </div>
-
-            <!-- TimeSlot Picker (FR06) -->
-            <div class="form-group">
-              <label for="book-slot" class="form-label">Appointment Time</label>
-              <select id="book-slot" class="form-control" required>
-                <option value="">No available hours</option>
-              </select>
-              <p class="panel-subtitle" id="book-schedule-hint"></p>
-            </div>
-
-            <div class="alert alert-info">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="10" />
-                <line x1="12" y1="16" x2="12" y2="12" />
-                <line x1="12" y1="8" x2="12.01" y2="8" />
-              </svg>
-              <span><strong>Conflict Protection:</strong> Already booked slots are locked automatically to avoid scheduling conflicts.</span>
-            </div>
-
-            <div class="form-group">
-              <label for="book-reason" class="form-label">Appointment Details / Notes</label>
-              <textarea id="book-reason" class="form-control" rows="3"
-                placeholder="Add symptoms, reason for visit, or notes..."></textarea>
-            </div>
-
-            <!-- Payment Method Selector (FR07 - Pure CSS Toggle) -->
+              <div class="form-group"><label for="book-doc-name" class="form-label">Doctor Name</label><input type="text" id="book-doc-name" class="form-control" readonly placeholder="Select a doctor from Doctors page"></div><div class="form-group"><label for="book-doc-spec" class="form-label">Medical Specialty</label><input type="text" id="book-doc-spec" class="form-control" readonly placeholder="—"></div></div><div class="form-row"><div class="form-group"><label for="book-doc-fee" class="form-label">Consultation Fee</label><input type="text" id="book-doc-fee" class="form-control" readonly placeholder="—"></div><div class="form-group"><label for="book-date" class="form-label">Appointment Day / Date</label><select id="book-date" class="form-control" required><option value="">No available days</option></select></div></div><div class="form-group"><label for="book-slot" class="form-label">Appointment Time</label><select id="book-slot" class="form-control" required><option value="">No available hours</option></select><p class="panel-subtitle" id="book-schedule-hint"></p></div><div class="alert alert-info"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><line x1="12" y1="16" x2="12" y2="12" /><line x1="12" y1="8" x2="12.01" y2="8" /></svg><span><strong>Conflict Protection:</strong> Already booked slots are locked automatically to avoid scheduling conflicts.</span></div><div class="form-group"><label for="book-reason" class="form-label">Appointment Details / Notes</label><textarea id="book-reason" class="form-control" rows="3" placeholder="Add symptoms, reason for visit, or notes..."></textarea></div>
             <div class="form-group">
               <span class="form-label">Select Payment Method</span>
-              <div class="payment-grid" role="radiogroup" aria-label="Payment Method">
-                <div class="payment-option">
-                  <input type="radio" id="pay-cash" name="paymentMethod" value="Cash" checked>
-                  <label for="pay-cash">
-                    <strong>Pay by Cash</strong>
-                    <span>Pay at clinic reception upon arrival</span>
-                  </label>
-                </div>
-
-                <div class="payment-option">
-                  <input type="radio" id="pay-card" name="paymentMethod" value="Card">
-                  <label for="pay-card">
-                    <strong>Pay by Credit / Debit Card</strong>
-                    <span>Enter card details securely online</span>
-                  </label>
-                </div>
+              <div class="payment-grid">
+                <div class="payment-option"><input type="radio" id="pay-cash" name="paymentMethod" value="Cash" checked><label for="pay-cash"><strong>Pay by Cash</strong><span>Pay at clinic reception upon arrival</span></label></div>
+                <div class="payment-option"><input type="radio" id="pay-card" name="paymentMethod" value="Card"><label for="pay-card"><strong>Pay by Credit / Debit Card</strong><span>Charged only after appointment is approved</span></label></div>
               </div>
             </div>
-
-            <!-- Conditional Cash Notice -->
             <div class="cash-payment-note alert alert-success">
               <span>You selected <strong>Pay by Cash</strong>. Please arrive 10 minutes early to complete payment at the clinic desk.</span>
             </div>
-
-            <!-- Conditional Card Fields (Pure CSS :has(#pay-card:checked)) -->
             <div class="card-payment-fields">
-              <div class="form-group">
-                <label for="card-holder" class="form-label">Cardholder Name</label>
-                <input type="text" id="card-holder" class="form-control" placeholder="Name on card">
+              <div class="alert alert-info">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><line x1="12" y1="16" x2="12" y2="12" /><line x1="12" y1="8" x2="12.01" y2="8" /></svg>
+                <span><strong>Note:</strong> Credit/debit card payment will be completed only after your appointment is approved/accepted.</span>
               </div>
-
-              <div class="form-group">
-                <label for="card-number" class="form-label">Card Number</label>
-                <input type="text" id="card-number" class="form-control" placeholder="0000 0000 0000 0000">
-              </div>
-
+              <div class="form-group"><label for="card-holder" class="form-label">Cardholder Name</label><input type="text" id="card-holder" class="form-control" placeholder="Name on card"></div>
+              <div class="form-group"><label for="card-number" class="form-label">Card Number</label><input type="text" id="card-number" class="form-control" placeholder="0000 0000 0000 0000"></div>
               <div class="form-row">
-                <div class="form-group">
-                  <label for="card-expiry" class="form-label">Expiry Date</label>
-                  <input type="text" id="card-expiry" class="form-control" placeholder="MM / YY">
-                </div>
-
-                <div class="form-group">
-                  <label for="card-cvv" class="form-label">CVV</label>
-                  <input type="password" id="card-cvv" class="form-control" placeholder="123">
-                </div>
+                <div class="form-group"><label for="card-expiry" class="form-label">Expiry Date</label><input type="text" id="card-expiry" class="form-control" placeholder="MM / YY"></div>
+                <div class="form-group"><label for="card-cvv" class="form-label">CVV</label><input type="password" id="card-cvv" class="form-control" placeholder="123"></div>
               </div>
             </div>
-
             <div class="form-actions-end">
               <a href="P.doctors.html" class="btn btn-outline">Browse Doctors</a>
               <button type="submit" class="btn btn-primary btn-lg">Confirm Appointment</button>
             </div>
           </form>
         </section>
-
-        <!-- Booking Summary Sidebar -->
-        <aside class="dash-col" aria-label="Booking summary">
+        <aside class="dash-col">
           <section class="card">
             <div class="panel-header">
               <h2>Booking Policy</h2>
@@ -276,27 +109,14 @@
       </div>
     </main>
   </div>
-
-  <!-- Booking Confirmation Modal (NFR05) -->
-  <div id="booking-confirmed" class="modal-backdrop" role="dialog" aria-modal="true"
-    aria-labelledby="booking-modal-title">
+  <div id="booking-confirmed" class="modal-backdrop">
     <div class="modal-dialog modal-center">
-      <div class="modal-icon-success" aria-hidden="true">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-          stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="20 6 9 17 4 12" />
-        </svg>
-      </div>
+      <div class="modal-icon-success"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg></div>
       <h2 id="booking-modal-title">Appointment Confirmed</h2>
       <p>Your clinic appointment has been scheduled successfully.</p>
-      <div class="modal-actions">
-        <a href="P.my-appointments.html" class="btn btn-primary">View My Appointments</a>
-        <a href="#" class="btn btn-outline">Close</a>
-      </div>
+      <div class="modal-actions"><a href="P.my-appointments.html" class="btn btn-primary">View My Appointments</a><a href="#" class="btn btn-outline">Close</a></div>
     </div>
   </div>
-
   <script src="main.js"></script>
 </body>
-
 </html>
