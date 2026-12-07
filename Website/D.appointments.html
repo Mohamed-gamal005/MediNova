@@ -68,12 +68,30 @@
         </div>
         <div class="data-table-wrap">
           <table class="data-table">
-            <thead><tr><th>Patient Name</th><th>Date</th><th>Time</th><th>Reason for Visit</th><th>Appointments Count</th><th>Status</th></tr></thead>
-            <tbody><tr><td colspan="6" class="table-empty-cell"> No appointments scheduled yet. Patient bookings and visit details will appear here. </td></tr></tbody>
+            <thead><tr><th>Patient Name</th><th>Date</th><th>Time</th><th>Reason for Visit</th><th>Appointments Count</th><th>Status</th><th>Patient Profile</th></tr></thead>
+            <tbody><tr><td colspan="7" class="table-empty-cell"> No appointments scheduled yet. Patient bookings and visit details will appear here. </td></tr></tbody>
           </table>
         </div>
       </section>
     </main>
+  </div>
+  <div id="modal-appt-patient" class="modal-backdrop">
+    <div class="modal-dialog">
+      <div class="panel-header">
+        <h2 id="appt-pat-modal-title">Patient Profile</h2>
+        <a href="#" class="btn btn-ghost btn-sm">&times;</a>
+      </div>
+      <div class="profile-details">
+        <div class="detail-item"><div><span>Patient Name</span><p id="apptPatName">&mdash;</p></div></div>
+        <div class="detail-item"><div><span>Email Address</span><p id="apptPatEmail">&mdash;</p></div></div>
+        <div class="detail-item"><div><span>Phone Number</span><p id="apptPatPhone">&mdash;</p></div></div>
+        <div class="detail-item"><div><span>Gender &amp; Age</span><p id="apptPatGenderAge">&mdash;</p></div></div>
+        <div class="detail-item"><div><span>Blood Type</span><p id="apptPatBlood">&mdash;</p></div></div>
+        <div class="detail-item"><div><span>Reason for Visit</span><p id="apptPatReason">&mdash;</p></div></div>
+        <div class="detail-item"><div><span>Medical Notes / Allergies</span><p id="apptPatNotes">&mdash;</p></div></div>
+      </div>
+      <div class="modal-actions"><a href="#" class="btn btn-primary">Close</a></div>
+    </div>
   </div>
   <script src="main.js"></script>
 </body>

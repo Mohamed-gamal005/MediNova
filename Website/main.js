@@ -214,39 +214,35 @@ function delUser(db, role, email) {
 
 function getDoctorDates(doc, daysAhead = 28) {
   const active = (doc?.schedule || []).filter((d) => d.enabled && d.start && d.end);
+  if (!active.length) return [];
   const out = [];
-  for (let i = 0; i < (active.length ? daysAhead : 14); i++) {
+  for (let i = 0; i < daysAhead; i++) {
     const d = new Date();
     d.setDate(d.getDate() + i);
     const ymd = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     const dayName = WDAYS[d.getDay()];
     const cfg = active.find((x) => x.day === dayName);
-    if (!active.length || cfg) {
-      const hours = cfg ? `${cfg.start} – ${cfg.end}` : "09:00 – 17:00";
-      out.push({ date: ymd, label: `${dayName}, ${ymd} (${hours})` });
+    if (cfg) {
+      out.push({ date: ymd, label: `${dayName}, ${ymd} (${cfg.start} – ${cfg.end})` });
     }
   }
   return out;
 }
 
 function getSlots(doc, dateStr, db) {
-  if (!doc) return [];
-  const sch = doc.schedule || [];
+  if (!doc || !dateStr) return [];
+  const active = (doc.schedule || []).filter((d) => d.enabled && d.start && d.end);
+  if (!active.length) return [];
+  const [y, mo, da] = dateStr.split("-").map(Number);
+  const dayName = WDAYS[new Date(y, mo - 1, da).getDay()];
+  const cfg = active.find((d) => d.day === dayName);
+  if (!cfg) return [];
+  const start = toMin(cfg.start);
+  const end = toMin(cfg.end);
+  if (start === null || end === null || end <= start) return [];
   const slots = [];
-  if (sch.some((d) => d.enabled) && dateStr) {
-    const [y, mo, da] = dateStr.split("-").map(Number);
-    const dayName = WDAYS[new Date(y, mo - 1, da).getDay()];
-    const cfg = sch.find((d) => d.day === dayName);
-    if (!cfg?.enabled) return [];
-    const start = toMin(cfg.start) || 540;
-    const end = toMin(cfg.end) || 1020;
-    for (let t = start; t + 30 <= end; t += 30) {
-      slots.push(fmt12(t));
-    }
-  } else {
-    for (let t = 540; t <= 990; t += 30) {
-      slots.push(fmt12(t));
-    }
+  for (let t = start; t + 30 <= end; t += 30) {
+    slots.push(fmt12(t));
   }
   const taken = db.appointments
     .filter((a) => a.doctorEmail === doc.email && a.date === dateStr && a.status !== "Cancelled" && a.status !== "Rejected")
@@ -433,7 +429,7 @@ function initAuth() {
     if (!matches.length) {
       return formErr(login, isAdminId
         ? "Incorrect administrator password."
-        : "Account not found. Please check your name/email or register.");
+        : "Account not found.");
     }
 
     const acc = matches.find((u) => u.password === pwd);
@@ -450,6 +446,9 @@ function initPatient(page) {
   updateHeader("patient");
   const db = getDB();
   const pat = activeUser("patient");
+  const isVisibleDoc = (u) => u.role === "doctor"
+    && u.status !== "Deactivated"
+    && (u.schedule || []).some((d) => d.enabled && d.start && d.end);
 
   if (page === "P.patient-dashboard.html") {
     const mine = pat ? db.appointments.filter((a) => a.patientEmail === pat.email) : [];
@@ -459,7 +458,7 @@ function initPatient(page) {
     setStats(
       upcoming.length,
       mine.filter((a) => a.status === "Completed").length,
-      db.users.filter((u) => u.role === "doctor" && u.status !== "Deactivated").length,
+      db.users.filter(isVisibleDoc).length,
       actSpecs.length
     );
 
@@ -552,7 +551,9 @@ function initPatient(page) {
   if (page === "P.doctors.html") {
     const sec = qs(".doctors-filter-section");
     const bar = qs(".filter-bar", sec);
-    const docs = db.users.filter((u) => u.role === "doctor" && u.status !== "Deactivated");
+    const empty = qs(".empty-state", sec);
+    const docs = db.users.filter(isVisibleDoc);
+    let grid = null;
 
     db.specialties.filter((s) => s.status !== "Deactivated").forEach((sp) => {
       const sl = slug(sp.name);
@@ -567,8 +568,7 @@ function initPatient(page) {
     });
 
     if (sec && docs.length) {
-      qs(".empty-state", sec)?.remove();
-      const grid = document.createElement("div");
+      grid = document.createElement("div");
       grid.className = "doctors-catalog-grid";
       grid.innerHTML = docs.map((d) => {
         const revs = db.reviews.filter((r) => r.doctorEmail === d.email);
@@ -625,20 +625,44 @@ function initPatient(page) {
           "float-doc-contact": [d.email, d.phone].filter(Boolean).join(" · "),
           "float-doc-hours": days.length
             ? days.map((x) => `${x.day.slice(0, 3)} ${x.start}–${x.end}`).join(", ")
-            : "Daily 09:00 – 17:00",
+            : "No schedule added yet",
           "float-doc-bio": d.bio
         });
         byId("float-doc-book").href = `P.book-appointment.html?doctor=${encodeURIComponent(d.email)}`;
         byId("float-doc-reviews").innerHTML = reviewCards(revs.slice(-4));
       });
-
-      bar?.addEventListener("change", (e) => {
-        const selected = e.target.id.replace("spec-", "");
-        qsa(".doc-catalog-card", grid).forEach((card) => {
-          card.hidden = selected !== "all" && card.dataset.spec !== selected;
-        });
-      });
     }
+
+    const applyFilter = (selected, labelText = "") => {
+      let shown = 0;
+      if (grid) {
+        qsa(".doc-catalog-card", grid).forEach((card) => {
+          const match = selected === "all" || card.dataset.spec === selected;
+          card.hidden = !match;
+          if (match) shown++;
+        });
+        grid.hidden = shown === 0;
+      }
+      if (empty) {
+        empty.hidden = shown > 0;
+        if (shown === 0) {
+          qs("h3", empty).textContent = selected === "all"
+            ? "No doctors available yet"
+            : `No doctors in ${labelText || "this specialty"}`;
+          qs("p", empty).textContent = selected === "all"
+            ? "Doctors will appear here once they set their working schedule."
+            : "No available doctors with a working schedule are currently listed in this specialty.";
+        }
+      }
+    };
+
+    bar?.addEventListener("change", (e) => {
+      const selected = e.target.id.replace("spec-", "");
+      const labelText = qs(`label[for="${e.target.id}"]`, bar)?.textContent.trim() || "";
+      applyFilter(selected, labelText);
+    });
+
+    applyFilter("all");
 
     const sp = new URLSearchParams(location.search).get("spec");
     const radio = sp && byId(`spec-${slug(sp)}`);
@@ -650,10 +674,15 @@ function initPatient(page) {
 
   if (page === "P.book-appointment.html") {
     const form = byId("booking-form");
-    const docs = db.users.filter((u) => u.role === "doctor" && u.status !== "Deactivated");
+    const docs = db.users.filter(isVisibleDoc);
     const doc = docs.find((d) => d.email === new URLSearchParams(location.search).get("doctor")) || docs[0];
     if (!doc) {
-      return formErr(form, "No doctors registered yet. Ask Admin or a Doctor to register first.");
+      formErr(form, "No available doctors with a working schedule yet.");
+      form?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        formErr(form, "No available doctors with a working schedule yet.");
+      });
+      return;
     }
 
     setVals({
@@ -665,7 +694,7 @@ function initPatient(page) {
     const activeDays = (doc.schedule || []).filter((d) => d.enabled && d.start && d.end);
     byId("book-schedule-hint").textContent = activeDays.length
       ? `Doctor working days: ${activeDays.map((d) => `${d.day.slice(0, 3)} (${d.start}–${d.end})`).join(", ")}`
-      : "Doctor uses standard hours (09:00 AM – 05:00 PM).";
+      : "Doctor has not added working hours yet.";
 
     const refreshSlots = bindDateSlots(
       (cur) => cur.users.find((u) => u.email === doc.email && u.role === "doctor") || doc,
@@ -871,7 +900,6 @@ function initDoctor(page) {
         doctorPhone: doc.phone,
         doctorSpecialty: slug(doc.specialty),
         doctorExperience: doc.experience,
-        doctorFee: doc.fee,
         doctorBio: doc.bio
       });
     }
@@ -891,7 +919,6 @@ function initDoctor(page) {
         phone: val("doctorPhone"),
         specialty: slug(val("doctorSpecialty")),
         experience: val("doctorExperience"),
-        fee: val("doctorFee") || "0",
         bio: val("doctorBio")
       });
       if (oldEmail) syncUserRefs(cur, oldEmail, target);
@@ -918,18 +945,31 @@ function initDoctor(page) {
 
     byId("availabilityForm")?.addEventListener("submit", (e) => {
       e.preventDefault();
+      formErr(e.target);
+      const nextSchedule = [];
+      for (let i = 0; i < rows.length; i++) {
+        const tr = rows[i];
+        const enabled = qs(".availability-toggle", tr).checked;
+        const times = qsa(".availability-time", tr);
+        const start = times[0].value;
+        const end = times[1].value;
+        if (enabled && (!start || !end)) {
+          return formErr(e.target, `Please select both start time and end time for ${DAYS[i]}.`);
+        }
+        if (enabled && toMin(end) <= toMin(start)) {
+          return formErr(e.target, `End time must be after start time for ${DAYS[i]}.`);
+        }
+        nextSchedule.push({
+          day: DAYS[i],
+          enabled,
+          start: enabled ? start : "",
+          end: enabled ? end : ""
+        });
+      }
       const cur = getDB();
       const target = doc && cur.users.find((u) => u.email === doc.email && u.role === "doctor");
       if (target) {
-        target.schedule = rows.map((tr, i) => {
-          const times = qsa(".availability-time", tr);
-          return {
-            day: DAYS[i],
-            enabled: qs(".availability-toggle", tr).checked,
-            start: times[0].value,
-            end: times[1].value
-          };
-        });
+        target.schedule = nextSchedule;
         saveDB(cur);
       }
       location.hash = "availability-saved";
@@ -969,32 +1009,56 @@ function initDoctor(page) {
             <td>${a.reason || a.visitType}</td>
             <td>${counts[a.patientEmail]}</td>
             <td>${badge(a.status)}</td>
+            <td class="table-actions"><a href="#modal-appt-patient" class="btn btn-outline btn-sm js-appt-pat" data-id="${a.id}">View Profile</a></td>
           </tr>
         `),
-        6,
+        7,
         ""
       );
+
+      qs(".data-table tbody").addEventListener("click", (e) => {
+        const btn = e.target.closest(".js-appt-pat");
+        if (!btn) return;
+        const cur = getDB();
+        const a = cur.appointments.find((x) => x.id === btn.dataset.id);
+        if (!a) return;
+        const p = cur.users.find((u) => u.email === a.patientEmail && u.role === "patient");
+        const ageVal = p ? (p.age || calcAge(p.dob)) : "";
+        setTexts({
+          apptPatName: p?.name || a.patientName,
+          apptPatEmail: p?.email || a.patientEmail,
+          apptPatPhone: p?.phone,
+          apptPatGenderAge: [p?.gender, ageVal ? `${ageVal} years` : ""].filter(Boolean).join(" · "),
+          apptPatBlood: p?.bloodType,
+          apptPatReason: a.reason || a.visitType,
+          apptPatNotes: p?.medicalNotes || "None"
+        });
+      });
     }
   }
 
   if (page === "D.patient-profile.html") {
-    const emails = [...new Set(appts.map((a) => a.patientEmail))];
+    const today = new Date().toISOString().slice(0, 10);
+    const pastAppts = appts.filter((a) => a.status === "Completed" || (a.status === "Confirmed" && a.date < today));
+    const emails = [...new Set(pastAppts.map((a) => a.patientEmail))];
     if (emails.length) {
       renderRows(
         emails.map((email) => {
+          const patPast = pastAppts.filter((a) => a.patientEmail === email).sort((x, y) => x.date.localeCompare(y.date));
+          const last = patPast[patPast.length - 1];
           const p = db.users.find((u) => u.email === email && u.role === "patient");
-          if (!p) return "";
           return `
             <tr>
-              <td><strong>${p.name}</strong></td>
-              <td>${p.phone || "—"}</td>
-              <td>${p.email}</td>
-              <td>${p.medicalNotes || "—"}</td>
-              <td><button type="button" class="btn btn-outline btn-sm js-vp" data-email="${p.email}">View</button></td>
+              <td><strong>${p?.name || last.patientName}</strong></td>
+              <td>${p?.phone || "—"}</td>
+              <td>${email}</td>
+              <td>${patPast.length}</td>
+              <td>${last.date}</td>
+              <td><button type="button" class="btn btn-outline btn-sm js-vp" data-email="${email}">View Profile</button></td>
             </tr>
           `;
         }),
-        5,
+        6,
         ""
       );
 
@@ -1002,19 +1066,23 @@ function initDoctor(page) {
         const btn = e.target.closest(".js-vp");
         if (!btn) return;
         const cur = getDB();
-        const p = cur.users.find((u) => u.email === btn.dataset.email && u.role === "patient");
-        const last = cur.appointments
-          .filter((a) => a.patientEmail === p?.email && (!doc || a.doctorEmail === doc.email))
-          .pop();
-        if (p) {
-          setTexts({
-            patientName: p.name,
-            patientPhone: p.phone,
-            patientCondition: last ? (last.reason || last.visitType) : "—",
-            patientAllergy: p.medicalNotes || "None"
-          });
-          byId("patientDetails").hidden = false;
-        }
+        const email = btn.dataset.email;
+        const p = cur.users.find((u) => u.email === email && u.role === "patient");
+        const patPast = cur.appointments
+          .filter((a) => a.patientEmail === email && (!doc || a.doctorEmail === doc.email) && (a.status === "Completed" || (a.status === "Confirmed" && a.date < today)))
+          .sort((x, y) => x.date.localeCompare(y.date));
+        const last = patPast[patPast.length - 1];
+        const ageVal = p ? (p.age || calcAge(p.dob)) : "";
+        setTexts({
+          patientName: p?.name || last?.patientName,
+          patientEmail: p?.email || email,
+          patientPhone: p?.phone,
+          patientGenderAge: [p?.gender, ageVal ? `${ageVal} years` : ""].filter(Boolean).join(" · "),
+          patientBlood: p?.bloodType,
+          patientCondition: last ? `${last.date} — ${last.reason || last.visitType}` : "—",
+          patientAllergy: p?.medicalNotes || "None"
+        });
+        byId("patientDetails").hidden = false;
       });
     }
   }

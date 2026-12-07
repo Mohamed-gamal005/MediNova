@@ -51,20 +51,20 @@
       <section class="doc-welcome">
         <div>
           <h1>My <span class="text-primary">Patients</span></h1>
-          <p>View assigned patients along with their personal, contact, and medical information.</p>
+          <p>Review the history, contact details, and medical records of patients from previous appointments.</p>
         </div>
       </section>
       <section class="card">
         <div class="panel-header">
           <div>
-            <h2 id="patients-list-heading">Patients List</h2>
-            <p class="panel-subtitle">Patients who have scheduled appointments with you.</p>
+            <h2 id="patients-list-heading">Patient History</h2>
+            <p class="panel-subtitle">Patients who have had previous or completed appointments with you.</p>
           </div>
         </div>
         <div class="data-table-wrap">
           <table class="data-table">
-            <thead><tr><th>Patient Name</th><th>Phone</th><th>Email</th><th>Medical Notes / Allergies</th><th>Action</th></tr></thead>
-            <tbody><tr><td colspan="5" class="table-empty-cell"> No patients assigned yet. Patient profiles and medical records will appear here once appointments are booked. </td></tr></tbody>
+            <thead><tr><th>Patient Name</th><th>Phone</th><th>Email</th><th>Past Visits</th><th>Last Visit</th><th>Action</th></tr></thead>
+            <tbody><tr><td colspan="6" class="table-empty-cell"> No patient history yet. Patients appear here once they complete an appointment with you. </td></tr></tbody>
           </table>
         </div>
       </section>
@@ -76,14 +76,13 @@
           </div>
         </div>
         <div class="profile-details">
-          <div class="detail-item"><div><span>Patient Name</span><p id="patientName">&mdash;</p></div>
-          </div>
-          <div class="detail-item"><div><span>Phone</span><p id="patientPhone">&mdash;</p></div>
-          </div>
-          <div class="detail-item"><div><span>Medical Condition</span><p id="patientCondition">&mdash;</p></div>
-          </div>
-          <div class="detail-item"><div><span>Allergies</span><p id="patientAllergy">&mdash;</p></div>
-          </div>
+          <div class="detail-item"><div><span>Patient Name</span><p id="patientName">&mdash;</p></div></div>
+          <div class="detail-item"><div><span>Email Address</span><p id="patientEmail">&mdash;</p></div></div>
+          <div class="detail-item"><div><span>Phone Number</span><p id="patientPhone">&mdash;</p></div></div>
+          <div class="detail-item"><div><span>Gender &amp; Age</span><p id="patientGenderAge">&mdash;</p></div></div>
+          <div class="detail-item"><div><span>Blood Type</span><p id="patientBlood">&mdash;</p></div></div>
+          <div class="detail-item"><div><span>Last Visit &amp; Reason</span><p id="patientCondition">&mdash;</p></div></div>
+          <div class="detail-item"><div><span>Medical Notes / Allergies</span><p id="patientAllergy">&mdash;</p></div></div>
         </div>
       </section>
     </main>
