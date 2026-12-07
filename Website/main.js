@@ -28,6 +28,64 @@ const qs = (selector, root = document) => root.querySelector(selector);
 const qsa = (selector, root = document) => [...root.querySelectorAll(selector)];
 const val = (id) => byId(id)?.value.trim() || "";
 
+const PWD_TOGGLE_HTML = `<svg class="pwd-icon-eye" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" /><circle cx="12" cy="12" r="3" /></svg><svg class="pwd-icon-eye-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" /><line x1="1" y1="1" x2="23" y2="23" /></svg>`;
+
+function setPasswordVisibility(field, visible) {
+  const input = qs("input", field);
+  const btn = qs(".password-toggle", field);
+  if (!input || !btn) return;
+  input.type = visible ? "text" : "password";
+  btn.classList.toggle("is-visible", visible);
+  const label = visible ? "Hide password" : "Show password";
+  btn.setAttribute("aria-label", label);
+  btn.setAttribute("aria-pressed", String(visible));
+  btn.setAttribute("title", label);
+}
+
+function resetPasswordFields(root = document) {
+  qsa(".password-field", root).forEach((field) => setPasswordVisibility(field, false));
+}
+
+function initPasswordToggles() {
+  qsa('input[type="password"]').forEach((input) => {
+    if (input.parentElement?.classList?.contains("password-field")) return;
+    const wrap = document.createElement("div");
+    wrap.className = "password-field";
+    input.parentNode?.insertBefore(wrap, input);
+    wrap.appendChild(input);
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "password-toggle";
+    btn.setAttribute("aria-label", "Show password");
+    btn.setAttribute("aria-pressed", "false");
+    btn.setAttribute("title", "Show password");
+    btn.innerHTML = PWD_TOGGLE_HTML;
+    wrap.appendChild(btn);
+  });
+
+  qsa(".password-field").forEach((field) => {
+    const btn = qs(".password-toggle", field);
+    const input = qs("input", field);
+    if (!btn || !input || btn.dataset.pwdBound) return;
+    btn.dataset.pwdBound = "1";
+    btn.addEventListener("click", () => {
+      setPasswordVisibility(field, input.type === "password");
+    });
+  });
+
+  qsa("form").forEach((form) => {
+    form.addEventListener("reset", () => resetPasswordFields(form));
+  });
+
+  if (typeof window !== "undefined" && window.addEventListener) {
+    window.addEventListener("hashchange", () => {
+      if (!location.hash || location.hash === "#") {
+        qsa(".modal-backdrop").forEach((m) => resetPasswordFields(m));
+      }
+    });
+  }
+}
+
 function setVals(map) {
   Object.entries(map).forEach(([id, v]) => {
     if (byId(id)) {
@@ -414,7 +472,8 @@ function initAuth() {
       || id === (db.admin.username || "admin").toLowerCase()
       || id === (db.admin.name || "administrator").toLowerCase();
 
-    if (isAdminId && ((id === "admin" && pwd === "admin") || pwd === db.admin.password)) {
+    const adminPwd = db.admin.password ?? "admin";
+    if (isAdminId && pwd === adminPwd) {
       db.currentUser = { role: "admin", username: db.admin.username, name: db.admin.name };
       saveDB(db);
       location.href = "A.admin-dashboard.html";
@@ -522,16 +581,22 @@ function initPatient(page) {
 
     byId("patient-profile-form")?.addEventListener("submit", (e) => {
       e.preventDefault();
+      formErr(e.target);
       const cur = getDB();
-      const oldEmail = pat?.email;
-      let target = pat ? cur.users.find((u) => u.email === oldEmail && u.role === "patient") : null;
+      const livePat = activeUser("patient");
+      const oldEmail = livePat?.email;
+      const newEmail = val("patEmail").toLowerCase();
+      if (newEmail !== oldEmail && (newEmail === (cur.admin.username || "admin").toLowerCase() || cur.users.some((u) => u.email === newEmail))) {
+        return formErr(e.target, "Email already registered.");
+      }
+      let target = livePat ? cur.users.find((u) => u.email === oldEmail && u.role === "patient") : null;
       if (!target) {
         target = { role: "patient", password: "123", status: "Active" };
         cur.users.push(target);
       }
       Object.assign(target, {
         name: val("patFullName"),
-        email: val("patEmail").toLowerCase(),
+        email: newEmail,
         phone: val("patPhone"),
         dob: val("patDob"),
         age: val("patAge"),
@@ -545,6 +610,27 @@ function initPatient(page) {
       fill(target);
       updateHeader("patient");
       location.hash = "profile-saved";
+    });
+
+    const patPwdForm = byId("patient-password-form");
+    patPwdForm?.addEventListener("reset", () => formErr(patPwdForm));
+    patPwdForm?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      formErr(e.target);
+      const cur = getDB();
+      const livePat = activeUser("patient");
+      const target = livePat ? cur.users.find((u) => u.email === livePat.email && u.role === "patient") : null;
+      if (!target) return formErr(e.target, "No active patient account found. Please log in first.");
+      const curPwd = byId("patCurrentPwd").value;
+      const newPwd = byId("patNewPwd").value;
+      const confirmPwd = byId("patConfirmPwd").value;
+      if (curPwd !== target.password) return formErr(e.target, "Current password is incorrect.");
+      if (!newPwd.trim()) return formErr(e.target, "Please enter a new password.");
+      if (newPwd !== confirmPwd) return formErr(e.target, "New passwords do not match.");
+      target.password = newPwd;
+      saveDB(cur);
+      e.target.reset();
+      location.hash = "password-saved";
     });
   }
 
@@ -906,16 +992,22 @@ function initDoctor(page) {
 
     byId("doctor-profile-form")?.addEventListener("submit", (e) => {
       e.preventDefault();
+      formErr(e.target);
       const cur = getDB();
-      const oldEmail = doc?.email;
-      let target = doc ? cur.users.find((u) => u.email === oldEmail && u.role === "doctor") : null;
+      const liveDoc = activeUser("doctor");
+      const oldEmail = liveDoc?.email;
+      const newEmail = val("doctorEmail").toLowerCase();
+      if (newEmail !== oldEmail && (newEmail === (cur.admin.username || "admin").toLowerCase() || cur.users.some((u) => u.email === newEmail))) {
+        return formErr(e.target, "Email already registered.");
+      }
+      let target = liveDoc ? cur.users.find((u) => u.email === oldEmail && u.role === "doctor") : null;
       if (!target) {
         target = { role: "doctor", password: "123", status: "Active", fee: "0", schedule: [] };
         cur.users.push(target);
       }
       Object.assign(target, {
         name: val("doctorFullName"),
-        email: val("doctorEmail").toLowerCase(),
+        email: newEmail,
         phone: val("doctorPhone"),
         specialty: slug(val("doctorSpecialty")),
         experience: val("doctorExperience"),
@@ -927,6 +1019,27 @@ function initDoctor(page) {
       fill(target);
       updateHeader("doctor");
       location.hash = "profile-saved";
+    });
+
+    const docPwdForm = byId("doctor-password-form");
+    docPwdForm?.addEventListener("reset", () => formErr(docPwdForm));
+    docPwdForm?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      formErr(e.target);
+      const cur = getDB();
+      const liveDoc = activeUser("doctor");
+      const target = liveDoc ? cur.users.find((u) => u.email === liveDoc.email && u.role === "doctor") : null;
+      if (!target) return formErr(e.target, "No active doctor account found. Please log in first.");
+      const curPwd = byId("doctorCurrentPwd").value;
+      const newPwd = byId("doctorNewPwd").value;
+      const confirmPwd = byId("doctorConfirmPwd").value;
+      if (curPwd !== target.password) return formErr(e.target, "Current password is incorrect.");
+      if (!newPwd.trim()) return formErr(e.target, "Please enter a new password.");
+      if (newPwd !== confirmPwd) return formErr(e.target, "New passwords do not match.");
+      target.password = newPwd;
+      saveDB(cur);
+      e.target.reset();
+      location.hash = "password-saved";
     });
   }
 
@@ -1116,6 +1229,28 @@ function initAdmin(page) {
         ""
       );
     }
+
+    byId("admin-password-form")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      formErr(e.target);
+      const cur = getDB();
+      const curPwd = byId("admin-cur-pwd").value;
+      const newPwd = byId("admin-new-pwd").value;
+      const confirmPwd = byId("admin-confirm-pwd").value;
+      if (curPwd !== (cur.admin.password ?? "admin")) {
+        return formErr(e.target, "Current administrator password is incorrect.");
+      }
+      if (!newPwd.trim()) {
+        return formErr(e.target, "Please enter a new password.");
+      }
+      if (newPwd !== confirmPwd) {
+        return formErr(e.target, "New passwords do not match.");
+      }
+      cur.admin = { ...baseDB().admin, ...cur.admin, password: newPwd };
+      saveDB(cur);
+      e.target.reset();
+      location.hash = "modal-admin-pwd-saved";
+    });
   }
 
   if (page === "A.doctors.html") {
@@ -1182,6 +1317,7 @@ function initAdmin(page) {
         "upd-doc-bio": d.bio
       });
       setDeactModal("deact-doc-title", "#modal-deactivate-doctor", d.status === "Deactivated", "Reactivate Doctor Account?", "Deactivate Doctor Account?");
+      resetPasswordFields();
     });
 
     qs("#modal-add-doctor form")?.addEventListener("submit", (e) => {
@@ -1550,6 +1686,7 @@ function initAdmin(page) {
         "upd-pat-notes": p.medicalNotes
       });
       setDeactModal("deact-pat-title", "#modal-deactivate-patient", p.status === "Deactivated", "Activate Patient Account?", "Deactivate Patient Account?");
+      resetPasswordFields();
     });
 
     byId("upd-pat-dob")?.addEventListener("change", () => {
@@ -1616,6 +1753,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const revs = getDB().reviews;
 
   initTheme();
+  initPasswordToggles();
   syncSpecs();
   initAuth();
 
